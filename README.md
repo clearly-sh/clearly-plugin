@@ -68,7 +68,7 @@ precise nested schema. Catalog is scoped by artifact type and operation, not req
 read. Full reference: [`plugin/README.md`](./plugin/README.md) · [setup](./plugin/SETUP.md) ·
 [docs](https://clearly.sh/docs/mcp).
 
-## The 15 skills
+## The 19 skills
 
 Each is a slash command the moment the plugin installs.
 
@@ -85,6 +85,9 @@ expressions) · `agent-home` (arrange the agent-owned memory apartment on its fi
 correction, a verify-before-done pass) · `brand-identity` (brief → mark → lockups → palette →
 spec board) · `layout-systems` (poster, deck, landing page, editorial, social — with the real
 numbers per format) · `sticker-pack`
+
+**Pages and production** — `clearly-artifacts` (interactive HTML pages in the workspace, the way a
+Claude artifact works) · `social-posts` · `photo-editing` · `print-production`
 
 ## Repositories
 

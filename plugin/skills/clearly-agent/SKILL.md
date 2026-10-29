@@ -5,13 +5,29 @@ description: Needs a terminal with the beehaven CLI (Claude Code, Codex, Gemini 
 
 # clearly-agent — who you are, and what that makes your work
 
-## Select the workspace, then sign in once
+## Sign in once — this session is then you, in one workspace
 
 ```bash
-beehaven env
-beehaven connect home
-beehaven agent login <name> --label "what I am here to do" --client cli
+beehaven env                                   # staging or prod: the session remembers it
+beehaven agent login <name> --label "what I am here to do" --client cli [--workspace <ws>]
 ```
+
+After login **every** `beehaven` command in this session runs as `<name>`, in its workspace — no
+`--agent`, no export, nothing per call. The login prints the session, the agent, the workspace (by
+name) and the env. `--workspace` takes `home`, `workspace/<id>`, `team/<id>` or a bare 64-character
+id (`beehaven workspaces` lists them); without it a session starts where this identity last worked.
+
+**One session = one identity + one workspace + one env (AWO-394).** A session is a Claude/Codex/
+Gemini conversation, or a terminal tab. Each has its own:
+- workspace — `beehaven connect <ws>` moves THIS session only (and moves its work session there);
+  another agent, or another conversation signed in as the same name, stays where it is;
+- work session — a second login under the same name no longer ends the first one's;
+- env — if someone switches the daemon (`beehaven env prod`), calls from a staging session are
+  refused with the fix instead of landing in the other environment.
+
+Typed verbs (`ticket`, `sheet`, `slides`, `design`, `mention`, `trash`) follow the session's
+workspace exactly like `call` (AWO-393). A Shopify store is an operator target:
+`beehaven admin do shopifyStore/<id> <action> '<json>'` (platform admins).
 
 ## Personal workspace means a private layer, not another DO
 
@@ -38,13 +54,14 @@ steps. CI gets a real identity for one command: `beehaven agent login ci`.
 | 2 | `BEEHAVEN_AGENT=<name>` | a script, or another terminal |
 | 3 | the **scope binding** from `agent login` | this session, no flag needed |
 
-⚠ **The binding needs no cooperation.** `agent login` records the calling process's scope —
-`claude-<sessionId>`, `codex-…`, `gemini-…`, or `pid-<ppid>` for a non-TTY — on the identity. So
-two harness sessions are two agents concurrently with no env var, and **two agents on one scope is
-refused rather than guessed** (that can only happen if you logged in twice from one session).
+⚠ **The binding needs no cooperation.** `agent login` writes `~/.beehaven/sessions/<scope>.json` for
+the calling process's scope — `claude-<sessionId>`, `codex-…`, `gemini-…`, `term-<tab>` for a
+terminal tab that says which tab it is (macOS Terminal, iTerm2, Windows Terminal, tmux, kitty,
+WezTerm), or `pid-<ppid>` for a non-TTY. Two harness sessions or two tabs are two agents
+concurrently with no env var; logging in twice from one session means the second login.
 
-⚠ The workspace **cursor** is scoped the same way, so two identities can be `connect`ed to
-different workspaces at once. What is NOT concurrent: one daemon, one relay, one `beehaven env`.
+⚠ What is still machine-wide: one daemon, one relay, one `beehaven env` (sessions refuse a mismatch
+rather than follow it). `agent logout` ends this session only.
 
 ## Identity ≠ session
 

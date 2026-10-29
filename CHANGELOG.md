@@ -4,6 +4,13 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.8.11 — 2026-10-29
+
+- New skill `clearly-artifacts`: put a self-contained interactive HTML page (an explainer, an animation, a small tool) into a Clearly workspace, the way a Claude artifact works. It runs as a site and opens on its own page; notes strip scripts and share links never run them.
+- `clearly-agent` describes the CLI session as one identity, one workspace and one env: sign in once with `beehaven agent login <name> [--workspace <ws>]`, and every command in that conversation or terminal tab runs as that agent, there. A second login under the same name no longer ends the first, and a call from a staging session is refused if the daemon moves to production. Needs CLI 0.8.34 or later; 0.8.36 is current.
+- `clearly-canvas` authoring: build rows, stacks and grids as auto-layout frames from the start; use brand variables by name (`brand/accent`, `brand/heading`); write pen paths as SVG path data; place a new artboard beside existing ones, never over them.
+- The README lists all 19 skills.
+
 ## 0.8.10 — 2026-10-15
 
 - Refresh canvas authoring, auto layout, text sizing, design craft, layout systems, and agent identity guidance from the workspace source.

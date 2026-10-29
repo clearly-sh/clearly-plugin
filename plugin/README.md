@@ -55,9 +55,9 @@ claude mcp login clearly     # opens the browser for OAuth sign-in
 
 This is the universal path. It does **not** include the skills.
 
-### B. Plugin — bundles MCP + all 15 skills
+### B. Plugin — bundles MCP + all 19 skills
 
-The plugin adds all 15 bundled skills on top of the MCP server. Claude Code installs it from the
+The plugin adds all 19 bundled skills on top of the MCP server (including `clearly-artifacts`, interactive HTML pages — PPO-550). Claude Code installs it from the
 public Git marketplace repo:
 
 ```
