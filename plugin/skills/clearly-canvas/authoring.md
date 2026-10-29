@@ -38,14 +38,33 @@ add('canvas.update-nodes', { ids: ['opening-title', 'opening-deck'], patch: { la
 add('canvas.auto-layout', { id: 'hero-copy', direction: 'v', gap: 24, sizingH: 'fixed', sizingV: 'hug' });
 add('canvas.auto-layout', { id: '01-opening', direction: 'v', gap: 64, padding: grid.margin, sizingH: 'fixed', sizingV: 'hug' });
 // Continue with the brief's central visual, supporting evidence and footer.
-writeFileSync('/tmp/canvas-build.json', JSON.stringify({ compositionId, batch }));
+writeFileSync('canvas-build.json', JSON.stringify({ compositionId, batch }));
 ```
 
 ```sh
 beehaven call composition-create '{"title":"Project — concept","projectId":"<project-id>"}'
 node build.mjs <returned-id>
-beehaven call canvas-act @/tmp/canvas-build.json > /tmp/canvas-build-result.json
+beehaven call canvas-act @canvas-build.json --brief
 ```
+
+`--brief` prints a short receipt instead of the full JSON:
+- step counts by kind;
+- layers added, changed and removed;
+- every failed step with its error;
+- rollbacks and skips;
+- lint to fix and review verdicts.
+
+The exit code stays the same. Use it for routine batches instead of piping the JSON through a
+summariser of your own. Drop it when you need a step's full value.
+
+Keep builders, payloads and results in your **working directory**:
+- Write files with your file-writing tool, not shell heredocs or `>` redirects into `/tmp`.
+- Run each `beehaven` command on its own rather than chained with `&&`, `;`, `| tee` or `| head`.
+- Save a large result with `beehaven call <action> '…' --out scene.json` (add `--brief` for the
+  receipt), not `> file`: the whole JSON goes to the file and only a line reaches the console.
+
+Agent hosts that gate shell commands (Claude Code, Codex) refuse heredocs containing JSON and
+compound pipelines outright. One recorded run lost four tool calls that way (MCP2-20).
 
 Check `ok`, each `results[].ok`, `count`, `skipped` and `rolledBack`. A failed headless
 batch may roll back its scene writes. Re-read the scene before deciding what to retry;
@@ -155,6 +174,7 @@ The same rules the in-app assistant works to (canvas-catalog returns them as `te
 - COMPUTED GEOMETRY: shapes from math (radial petals, spirals, grids) are computed and drawn in ONE call: canvas-act { compositionId, script } runs JavaScript with geo.petal/circle/arc/star/polygon/spiral/smooth/rotate/radial/grid/bounds (degrees, 0 = 3 o'clock, clockwise) and a read-only scene list, then applies the { action, args } steps it returns. Never copy numbers from one tool result into another call. A new top-level artboard goes beside or below what scene already holds (or leave out both x and y), never at 0,0 over an existing one.
 - SHEETS: several concepts or variants go on canvas.sheet { name, title, subtitle, cards or count, cols, cardW, cardH }: a live wrap grid of card frames that own their captions, so rows never overlap. Draw into a card with parentId = its id.
 - MEASURE: answer spacing, overlap and alignment questions with canvas.measure { frame } or { ids } and quote its numbers, never from memory or a preview.
+- REFERENCES: canvas.link {id:<exact frame/item id>} returns a stable URL and Markdown for tickets, documents, comments and inbox refs. Use the returned link instead of a screenshot or a guessed canvas URL. It preserves the parent canvas permissions; rename/move retains the layer id.
 - PLACEHOLDERS: until real imagery exists, draw a native placeholder at the final size in a muted brand tone, never a flat accent block: a rect with the slot radius plus a simple motif (an ellipse sun, a vector.create mountain), grouped with canvas.group and named "<section> image placeholder", with any label in its own text node.
 - SECTIONS: one frame per page section, named exactly as its ticket says, inside the page artboard. Build a section in one canvas-act batch that ends with canvas.review of the artboard and carries ticket: { id: "<its key>", status: "done", resolution: "<what changed>" }. The ticket moves only when that review is clean or look; result.ticket says whether it did. Then start the next section.
 
@@ -215,15 +235,13 @@ the backing shows through as dark wedges at the corners.
 
 ### Images from MCP
 
-The artifact MCP tools do not upload local binary files or dispatch `canvas-act`.
-For an image already reachable by an absolute URL, read the composition with
-`clearly_read {type:"composition",target:<id>}`; append an image node
-`{id,type:"image",src,x,y,w,h,fit:"contain",parentId?}` to the returned complete node
-array; then call `clearly_replace {type:"composition",target:<id>,content:<JSON array>,
-expectedRev:<canvasNodesRev>}`. Preserve every existing node. A stale revision is a
-merge prompt, never a reason to drop `expectedRev`. `clearly_edit` can change an
-existing image's `src`, `fit` or geometry, but cannot create a node. For a local file,
-use the CLI upload path first; an MCP-only client needs a URL it can already access.
+A connector-only agent places an image already reachable by an absolute URL (or a
+`data:` URI) as an `image` node in `clearly_canvas_add_nodes`:
+`{id,type:"image",name,src,x,y,w,h,fit:"contain",parentId?}`. Use PNG or JPEG: the headless
+review cannot draw WebP yet and does not say so (CAN2-188), so a WebP image looks blank in the
+review PNG while the editor shows it. `clearly_canvas_update_nodes`
+changes an existing image's `src`, `fit` or geometry. For a local file in a shell, use the
+CLI upload path first.
 
 Current headless rendering can resolve images, including workspace media. A blank image
 can indicate fetch, decoding or budget failure; check its source and inspect a live view.
@@ -236,8 +254,8 @@ design. Verify the returned artifact in a browser at realistic viewport sizes.
 ## Review and scoped perception
 
 ```sh
-beehaven call canvas-act '{"compositionId":"<id>","action":"canvas.review","args":{"ids":["<frame-id>"]}}' > /tmp/review.json
-beehaven call canvas-perceive '{"compositionId":"<id>","includePixels":true,"fitNodeIds":["<frame-id>"],"pixelScale":1}' > /tmp/perceive.json
+beehaven call canvas-act '{"compositionId":"<id>","action":"canvas.review","args":{"ids":["<frame-id>"]}}' --brief
+beehaven call canvas-perceive '{"compositionId":"<id>","includePixels":true,"fitNodeIds":["<frame-id>"],"pixelScale":1}' > perceive.json
 ```
 
 Use the bundled `review.mjs` to decode the PNG and keep base64 out of the conversation.
@@ -268,7 +286,12 @@ MCP's artifact tools are split by operation:
   node array — pass `expectedRev` from the read.
 - `clearly_edit` patches existing nodes with `changes:{ids,patch}`.
 
-Canvas action dispatch and targeted pixels use the CLI. Do not invent
-`clearly_canvas_act`/`clearly_canvas_perceive` tools. If only MCP is available, use the
-artifact schemas for supported edits and state that pixel review remains unverified.
-Do not claim the design was visually checked from scene JSON alone.
+The connector also has native canvas tools for agents without a shell, batched per kind of
+step rather than mixed (MCP2-22): `clearly_canvas_add_nodes` builds a section per call (up to
+300 frames, shapes, text, pen paths and groups of its own new layers),
+`clearly_canvas_update_nodes {edits:[{ids,patch}]}` revises many layers at once,
+`clearly_canvas_measure_text {texts:[…]}` measures several lines, and
+`clearly_canvas_review` returns the saved artboard as an MCP image to inspect. There is no
+`clearly_canvas_act`: a mixed batch is the CLI's `canvas-act`. In a shell, use the CLI; it
+is fewer calls for the same scene. Do not claim the design was visually checked from scene
+JSON alone.

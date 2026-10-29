@@ -123,14 +123,35 @@ export async function saveReviewPixels(report, prefix, fetchImage = fetch) {
   return saveReview({ ...report, preview: { ...report.preview, dataUrl: `data:image/png;base64,${bytes.toString('base64')}` } }, prefix);
 }
 
+/**
+ * `--accept <findings.json>`: findings you have looked at and are keeping, each
+ * `{ check, ids: [node IDs], reason }`. They stay visible in the report and return `look`.
+ * Without this, a deliberate overlap (steam rising out of a bowl) could only be accepted by
+ * hand-writing the canvas.review call — agents did exactly that (MCP2-20).
+ */
+export function takeAccept(argv) {
+  const i = argv.indexOf('--accept');
+  if (i < 0) return { argv, accept: undefined };
+  const file = argv[i + 1];
+  if (!file || file.startsWith('--')) throw new Error('--accept needs a JSON file: [{"check":"text-over-image","ids":["…"],"reason":"…"}]');
+  const accept = JSON.parse(readFileSync(file, 'utf8'));
+  if (!Array.isArray(accept) || !accept.every(a => a && typeof a.check === 'string' && Array.isArray(a.ids) && a.ids.length && typeof a.reason === 'string' && a.reason.trim())) {
+    throw new Error('--accept file must be an array of { check, ids: [node IDs], reason } with a non-empty reason.');
+  }
+  return { argv: argv.filter((_, j) => j !== i && j !== i + 1), accept };
+}
+
 export async function main(argv = process.argv.slice(2)) {
+  const taken = takeAccept(argv);
+  argv = taken.argv;
+  const accept = taken.accept ? { accept: taken.accept } : {};
   if (argv.includes('--many')) {
     const args = argv.filter(a => a !== '--many');
-    if (args.length !== 3) throw new Error('Usage: node review.mjs --many <compositionId> <artboard-ids.json> <output-directory>');
+    if (args.length !== 3) throw new Error('Usage: node review.mjs --many <compositionId> <artboard-ids.json> <output-directory> [--accept findings.json]');
     const [compositionId, manifest, directory] = args;
     const ids = JSON.parse(readFileSync(manifest, 'utf8'));
     if (!Array.isArray(ids) || !ids.length) throw new Error('The manifest must be a non-empty artboard ID/name array.');
-    const response = rpc('canvas-act', { compositionId, action: 'canvas.review-many', args: { ids, preview: 'files' } });
+    const response = rpc('canvas-act', { compositionId, action: 'canvas.review-many', args: { ids, preview: 'files', ...accept } });
     const reports = response.results?.[0]?.value?.reviews;
     if (!Array.isArray(reports) || reports.length !== ids.length) throw new Error('Incomplete review-many result; do not claim all artboards passed.');
     const saved = [];
@@ -140,7 +161,7 @@ export async function main(argv = process.argv.slice(2)) {
   }
   const legacy = argv.includes('--perceive');
   const args = argv.filter((a) => a !== '--perceive');
-  if (args.length !== 3) throw new Error('Usage: node review.mjs <compositionId> <frame-id-or-name> <output-prefix> [--perceive]\n--perceive: older workers, preview only; pass a frame ID.');
+  if (args.length !== 3) throw new Error('Usage: node review.mjs <compositionId> <frame-id-or-name> <output-prefix> [--accept findings.json] [--perceive]\n--perceive: older workers, preview only; pass a frame ID.');
   const [compositionId, id, prefix] = args;
   let report;
   if (legacy) {
@@ -150,7 +171,7 @@ export async function main(argv = process.argv.slice(2)) {
     report = { preview: response.room?.pixels, visualReviewRequired: true,
       limitations: ['Preview-only compatibility mode. Text metrics and scoped audit were not run.'] };
   } else {
-    const response = rpc('canvas-act', { compositionId, action: 'canvas.review', args: { ids: [id], pixelScale: 1 } });
+    const response = rpc('canvas-act', { compositionId, action: 'canvas.review', args: { ids: [id], pixelScale: 1, ...accept } });
     report = response.results?.[0]?.value;
     if (!report?.scope) throw new Error('canvas.review unavailable. Check canvas-catalog; use --perceive for an explicitly preview-only check on an older worker.');
   }

@@ -4,6 +4,13 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.8.12 — 2026-10-29
+
+- clearly-canvas: `beehaven call … --brief` for a short receipt and `--out file.json` to save a large result without a shell redirect (CLI 0.8.37). Keep build files in the working directory and avoid heredocs, pipes and `/tmp` redirects, which headless agent hosts gate.
+- clearly-canvas: `review.mjs --accept findings.json` keeps a deliberate finding visible without blocking; one accept rule may name several layers, by id or unique name.
+- clearly-canvas: the Clearly connector now has batched canvas tools (add_nodes with pen paths and groups, update_nodes edits, measure_text texts, a review image within MCP result limits). Use PNG or JPEG for images that must be reviewed headless.
+- clearly-canvas: commit tickets log a stable link to the frame they built.
+
 ## 0.8.11 — 2026-10-29
 
 - New skill `clearly-artifacts`: put a self-contained interactive HTML page (an explainer, an animation, a small tool) into a Clearly workspace, the way a Claude artifact works. It runs as a site and opens on its own page; notes strip scripts and share links never run them.

@@ -32,7 +32,7 @@ For a new composition or substantial redesign, use the workflow below.
 
 Keep the requested scope. A landing concept with a logo needs its page layouts and a usable
 logo; add application boards or a full guideline system only when the brief calls for them.
-Read only relevant references. Save large tool responses once and print compact summaries.
+Read only relevant references. Save large tool responses once (`beehaven call … --out file.json`) and print compact summaries.
 
 ## The studio bar — what "done" means, every time
 
@@ -46,7 +46,8 @@ A composition is done when every requested artboard meets all five conditions:
    remains: text colliding or covered, contrast under WCAG (4.5:1 body, 3:1 display),
    type below the artboard's legible floor, missing media, text overflowing its box,
    placeholder copy. Fix it. For an intentional finding, use
-   `accept:[{check,ids:[node IDs],reason}]`. Accepted findings stay visible and return `look`.
+   `accept:[{check,ids:[node IDs],reason}]`; one rule may name every layer with the same
+   deliberate finding. Accepted findings stay visible and return `look`.
    Legacy `ignore` can suppress multiple checks and is not an unconditional pass.
 2. **Every `look` finding was looked at**: type-size and palette sprawl, near-miss
    alignment, copy against the trim, text over imagery. Act on it or say why not.
@@ -117,8 +118,9 @@ Read `clearly-agent` before your first workspace call. Pin the intended workspac
 sign in once. Do not switch a user's explicit workspace to `home`.
 
 Your surface: the shell. The `beehaven` examples in this skill are literal commands to
-run; they are not shapes to translate into an MCP canvas-action tool. MCP artifact tools
-can read and edit artifact records, while canvas-specific actions use the CLI.
+run; they are not shapes to translate into an MCP canvas-action tool. The Clearly connector
+has its own canvas tools for agents without a shell (batched per kind of step, see
+authoring.md); in a shell the CLI's mixed `canvas-act` batch takes fewer calls.
 
 ```sh
 beehaven env
@@ -156,7 +158,7 @@ builds on the last and can be reviewed alone. Build ONE commit per canvas-act ba
 `canvas.review` of the artboard and carries
 `"ticket":{"id":"<key>","status":"done","resolution":"<what changed>"}` — it lands only if that
 review is clean or look; `result.ticket` says whether it did, and the ticket logs the canvas
-revision and the layers the commit changed. Auto-layout, gradients, shadows, drawing and placeholders:
+revision, the layers the commit changed and a link to its frame. Auto-layout, gradients, shadows, drawing and placeholders:
 see "Technique" in [authoring.md](authoring.md).
 
 `composition-board-get {compositionId}` reads the plan back. `design-start` with a project, ticket or
@@ -279,7 +281,7 @@ a detail view catches collisions, wrapping, cropping and legibility.
 The bundled helper saves pixels directly to disk so base64 does not fill your context:
 
 ```sh
-node <skill-directory>/review.mjs <composition-id> <frame-id-or-unique-name> /tmp/canvas-review/01
+node <skill-directory>/review.mjs <composition-id> <frame-id-or-unique-name> canvas-review/01
 # Open the returned PNG using your image-viewing tool; read the JSON findings.
 ```
 
@@ -300,9 +302,15 @@ The helper prints the verdict and every finding. Work until the verdict is `clea
 use a real frame ID with `--perceive` for a preview-only check and run the text measurement
 and audit separately. A failed or missing render means visual verification is incomplete.
 
+A deliberate finding (say why in the handoff): write the findings you are keeping to a file and
+pass it to the same helper. They stay visible in the report and return `look`.
+
+```json
+[{"check":"text-over-image","ids":["<text-id>","<image-id>"],"reason":"Intentional type over this photograph; rendered contrast was inspected."}]
+```
+
 ```sh
-# A deliberate finding — say why in the handoff:
-beehaven call canvas-act '{"compositionId":"<id>","action":"canvas.review","args":{"ids":["<frame>"],"accept":[{"check":"text-over-image","ids":["<text-id>","<image-id>"],"reason":"Intentional type over this photograph; rendered contrast was inspected."}]}}'
+node <skill-directory>/review.mjs <composition-id> <frame> canvas-review/02 --accept accepted.json
 ```
 
 Asset storage is a reference-aware pipeline: an SVG may have `svgRef` instead of inline markup.
