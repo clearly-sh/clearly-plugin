@@ -4,6 +4,13 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.9.0 — 2026-11-13
+
+- Withdrawn: `sticker-pack` and `photo-editing`. Both generate or edit images with Clearly's own models, which connected agents do not get (the agent brings its own model). The plugin now ships 17 skills.
+- Every skill refreshed from the workspace source: agent sign-in and workspace sessions (`clearly-agent`), document work and recovery (`clearly-docs`), connection and verification (`clearly-init`), company-brain workflows, canvas authoring and review, design craft, layout systems, print production (with a formats reference) and social posts.
+- MCP surface 5.9.0: MCP tool calls and CLI agent calls share one monthly agent-operation allowance per workspace; at the cap both answer `agent-ops-limit-reached` with the reset time. `clearly_create` keeps a document body sent as `markdown`, `html`, `body` or `text`.
+- Manifest: new description, licence, documentation, support, privacy and terms links, and an icon.
+
 ## 0.8.12 — 2026-10-29
 
 - clearly-canvas: `beehaven call … --brief` for a short receipt and `--out file.json` to save a large result without a shell redirect (CLI 0.8.37). Keep build files in the working directory and avoid heredocs, pipes and `/tmp` redirects, which headless agent hosts gate.

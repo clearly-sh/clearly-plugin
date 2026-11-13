@@ -190,10 +190,22 @@ Anything you create is stamped `created_by: agent:<your-id>` and born **private*
 - **a SIBLING agent does not**, unless it is shared;
 - **you can see and manage your own**, and you can see your owner's work.
 
-⚠⚠ **FILING INTO A SHARED PROJECT IS THE ONLY SHARING MECHANISM.** There is no per-item ACL. If a
+⚠⚠ **FILING INTO A SHARED PROJECT IS HOW YOU SHARE.** There is no per-item ACL. If a
 teammate or another agent needs your work, move it into a project you both belong to
 (`project-member-add` takes an `agentId`). A project is **open** (all workspace members) or
 **invite-only**; the workspace default is set once in Settings → Workspace → Project access.
+
+Change it on something you made (document, sheet, deck or canvas) with one call, CLI or MCP:
+
+```bash
+beehaven call sharing-set '{"kind":"document","id":"PLA-5420","project":"Agent Work OS — Seed Roadmap"}'
+beehaven call sharing-set '{"kind":"document","id":"PLA-5420","visibility":"workspace"}'   # unfiled, everyone
+beehaven call sharing-set '{"kind":"composition","id":"<canvas id>","project":null}'       # back to Drafts, private
+```
+
+Over MCP: `clearly_edit { target, changes: { sharing: { project?, visibility? } } }`. The reply says
+who can see it now. ⚠ Only on your own work: another agent's (or your owner's) is refused `not-yours`.
+Don't copy a document to share it; the copy splits its history and comments.
 
 ⚠ Creating something does **not** put it in your owner's Recents — that is deliberate. They find it
 in Drafts. Opening it is what makes it recent *for them*.

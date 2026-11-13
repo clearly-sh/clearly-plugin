@@ -5,7 +5,7 @@ description: >-
   Put a self-contained interactive HTML page into a Clearly workspace, the way a
   Claude artifact works: an explainer, an animation, a small tool, a calculator, a
   chart that runs. Covers which of the three HTML homes runs scripts (a SITE does,
-  a canvas ARTIFACT card does but cannot be clicked, a NOTE never does), the exact
+  a canvas ARTIFACT card does and is clicked only in Interact mode, a NOTE never does), the exact
   CLI calls, the sandbox limits, updating, filing in a project, how a person opens
   it, and QA. Use when asked to publish, host or add an HTML page, demo or animation
   to the workspace. Triggers: "make an artifact", "publish this HTML", "add this page /
@@ -23,13 +23,14 @@ production hold different workspaces.
 | Home | Make it with | Scripts and CSS animation | Clickable | Search, history | Opens at |
 |---|---|---|---|---|---|
 | **Site** | `compose-upload-init` → `file-teleport-inline` → `compose-upload-finalize` | run | yes | not in `document-search`; no version history; a re-upload overwrites | Recents or project card → `/compositions/detail?id=<id>` |
-| **Canvas artifact** | `canvas-act` `canvas.add-artifact` | run | **no**: the card never takes pointer events, so it pans like a picture | no; it is part of the canvas and is deleted with it | the canvas, `/c/<compositionId>` |
+| **Canvas artifact** | `canvas-act` `canvas.add-artifact` | run | **only in Interact mode**: by default the card takes no pointer events and pans like a picture; the person selects it and presses **Interact** (Done or Esc hands input back to the canvas) | no; it is part of the canvas and is deleted with it | the canvas, `/c/<compositionId>` |
 | **Note** | `document-create {html}`; `page-write` (in-app chat only) | **never**: it opens in the document editor, which drops `<script>`, `<style>` and inline `<svg>` | n/a | yes, both | `/documents/<id>` |
 
 - An interactive page someone opens, clicks through or comes back to is a **site**. This is the
   Claude-artifact equivalent and the default.
 - A page that only needs to be **seen** beside other cards (a looping animation, a live chart in a
-  review board) is a **canvas artifact**. Buttons inside it cannot be pressed.
+  review board) is a **canvas artifact**. Its buttons respond only after the person selects the
+  card and presses Interact, so never make a control the only way to see the content.
 - Prose the team will read, search and edit is a **note**. Never put a script in a note: it
   is stored, and then nothing ever runs it. Editing the note in the app rewrites its body.
 
@@ -99,8 +100,8 @@ artifact card. It copies the entry HTML at that moment: later re-uploads do not 
 and the site's other files do not load.
 
 **Connector only (MCP):** no tool makes a site or an artifact. `clearly_file_upload` cannot choose
-a site path, and `clearly_create` stores a document body as markdown. `clearly_canvas_place
-{target, kind:"site", id}` can place a site that already exists. Otherwise, tell the person the
+a site path, and `clearly_create` stores a document body as markdown. `clearly_canvas_add
+{target, ops:[{op:"place", kind:"site", id}]}` can place a site that already exists. Otherwise, tell the person the
 running page needs the CLI.
 
 ## 4. Update, file, link

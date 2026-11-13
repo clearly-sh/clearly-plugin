@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" fill="none">
+  <title>Clearly</title>
+  <rect width="120" height="120" fill="#171717"/>
+  <g transform="translate(60, 60) scale(1.125)"><path d="M 0,-40 A 40,40 0 0 1 40,0 A 40,40 0 0 1 0,40 A 40,40 0 0 1 -40,0 L -40,-20 L -30,-20 L -30,-30 L -20,-30 L -20,-40 Z" fill="#FFFFFF"/></g>
+</svg>

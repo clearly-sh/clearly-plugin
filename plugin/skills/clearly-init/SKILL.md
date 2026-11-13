@@ -67,24 +67,33 @@ into a document, ticket, canvas, log, or chat response.
 ### 2. Verify
 
 Run `/mcp` in Claude Code, or `codex mcp list` in Codex. You should see `clearly` authenticated
-with **7 tools**:
+with its tools listed: `clearly_read`, `clearly_create` and `clearly_canvas_add` among them. A
+client that connected before 2026-10-30 may show its older list until it reconnects; the old names
+keep working.
 
-**Seven MCP tools, split by what they DO rather than by what they act on.** The four CRUD tools
-cover every artifact type — document, canvas, sheet, deck, board, ticket, project — so the tool fixes
-whether it reads or writes and `type` says what it touches.
+**Every tool has one safety class: its name says whether it reads, adds, edits or deletes.** The
+CRUD tools cover every artifact type — document, canvas, sheet, deck, board, ticket, project — and
+`type` says what they touch.
 
 - **`clearly_catalog`** — optional, lazy machine-readable schemas. Use `{ type, operation }` before a type-specific write/edit; omit both for the compact capability overview.
 - **`clearly_read` / `clearly_create` / `clearly_edit` / `clearly_replace` / `clearly_delete`** — open one, make a new one, change part of one, overwrite one's whole body, archive one. Each takes a uniform same-operation `batch`.
 - **`clearly_comment`** — comment on any item (with @mentions), or send and reply to messages.
 - **`clearly_grep` / `clearly_glob`** — find by content, find by name. Both span notes and code.
+- **Canvas tools** — `clearly_canvas_read` (layers, or a `view`: inspect, measure, text, fonts,
+  vectors, prototype, variables, live, table), `_add` (nodes and additive ops), `_update` (edits and
+  ops: auto layout, variables, prototype links, vector edits…), `_delete`, `_review` (a saved PNG)
+  and `_export`. One call is one batch and one revision.
+- **Workspace tools** — components, design start/plan, context and semantic search, skills,
+  version history and files.
 
 Addressed by `target`: a path (`~/Q1/Plan.md`), a key (`CLR-42`) or an id. Folders are projects,
 documents are `.md`, canvases are `.scene.json` — the extension names the type, and you pass `type`
 when it does not.
 
-**Everything else is the `beehaven` CLI**, by action name — the canvas, the Company Brain, skills,
-scheduling, stickers, billing. `beehaven actions` lists them; `beehaven call <action> '<json>'` runs
-one:
+**Everything else is the `beehaven` CLI**, by action name — Company Brain writes, scheduling,
+stickers and other AI media, billing. In a shell the CLI is also the faster canvas door, because one
+`canvas-act` batch can mix reads and writes. `beehaven actions` lists them; `beehaven call <action>
+'<json>'` runs one:
 
 ```bash
 beehaven call context-search '{"query":"per-seat billing","scope":"org"}'
@@ -103,9 +112,9 @@ Claude Code already lives and where every call is attributed to your agent.
 
 ## Install the CLI — the other half of the surface
 
-The seven MCP tools cover reading, writing and searching artifacts. **Everything else — the canvas,
-the Company Brain, skills, stickers — is reached with `beehaven`**, and the skills in this plugin
-assume it is on PATH. Claude Code has a shell, so this is one command:
+The MCP tools cover artifacts, the canvas, components, search, skills and files. **The rest — the
+Company Brain's writes, stickers and other AI media, scheduling — is reached with `beehaven`**, and
+the skills in this plugin assume it is on PATH. Claude Code has a shell, so this is one command:
 
 ```bash
 curl -fsSL https://clearly.sh/install.sh | sh

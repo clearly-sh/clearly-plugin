@@ -42,14 +42,21 @@ that lost one. If you have four items, ask whether one is really a different thi
 
 ---
 
-## Poster / cover — 1080×1350, or A3 3508×4961 at 300dpi
+## Poster / cover — 1080×1350 on screen, or a printed A3 / 18×24 in page
 
 ```
-margin 8–10% of the short edge      (1080 → 88–108; A3 → 280–350)
-display 12–20% of the HEIGHT        (1350 → 160–270px), weight 700–900, tracking −3 to −6,
-                                     lineHeight "92%"–"100%"
-supporting 2–3% of height           credits, date, venue — deliberately small
+margin 8–10% of the short edge      (1080 → 88–108; A3 print page 1122.5 wide → 90–112 units ≈ 24–30 mm)
+display 12–20% of the HEIGHT        (1350 → 160–270px; A3 1587 units → 190–320 units ≈ 140–240 pt),
+                                     weight 700–900, tracking −3 to −6, lineHeight "92%"–"100%"
+supporting 2–3% of height           credits, date, venue — deliberately small (A3: 9–12 pt minimum)
 ```
+
+⚠ **A printed poster is a physical page, not a big bitmap.** Make it with
+`canvas.add-artboard { preset: "a3" }` (or `poster-18x24`, `poster-50x70`…): 96 canvas units per
+inch, so 1 pt = 1.333 units and A3 is 1122.5×1587.4 units. DPI is chosen at export. Building at
+"3508×4961 for 300 dpi" makes a page 3.1× too big on the press. Set the grid with
+`canvas.layout-grid { id, margin, columns, gutter }` in mm and place on the returned numbers; let
+the bleed art run 3 mm (11.34 units) past the trim. The `print-production` skill has the rest.
 
 - **The scale jump is the whole poster.** Display to supporting should be **6–10×**. A poster
   whose headline is twice its body is a flyer.
@@ -120,12 +127,18 @@ CTA 48–56 tall, 24–32 horizontal padding · section spacing 96–160 vertica
 
 ---
 
-## Editorial spread / report — A4 2480×3508 at 300dpi
+## Editorial spread / report — A4 pages (793.7×1122.5 units; 96 per inch)
 
 ```
-margin: outer 10%, inner (gutter side) 12–14% — asymmetric, because the binding eats it
-columns 2–3 for A4 body · measure 45–75ch · body 10–11pt (≈42–46px at 300dpi), lineHeight "145%"
+canvas.add-artboard { preset: "a4", pages: 8, spread: true,
+  grid: { margin: { top: 15, bottom: 22, inside: 20, outside: 15 }, columns: 6, gutter: 5, baseline: 13 } }
+margin: outer ~7%, inner (binding side) ~10%, foot largest — asymmetric, because the binding eats it
+columns 2–3 of body on a 6/12 grid · measure 45–75ch · body 9.5–11 pt (fontSize 12.7–14.7), leading 13–14 pt
 ```
+
+- The grid call returns `columns [{x,w}]`, `spans` and `baseline { first, step }` per page:
+  set body text boxes to `spans[2]` (3 columns) and put each text top where its first baseline
+  lands on `first + n × step`. Inside/outside margins mirror on facing pages by themselves.
 
 - **Asymmetric margins are the mark of real editorial.** Equal margins all round read as a
   word-processor document.

@@ -1,14 +1,16 @@
 ---
 name: social-posts
 description: >-
-  Instagram feed posts and carousels, stories, reel covers, thumbnails and banners on a Clearly canvas: platform sizes (frame presets), safe zones, phone-readable type, carousel structure, one design rebuilt for every format, and PNG export. Load it for any social post, carousel, story, thumbnail, banner or ad, or to adapt a design to other platform sizes. Needs a terminal with the beehaven CLI; in a chat with only the Clearly connector, use the clearly_* tools.
+  Instagram feed posts and carousels, stories, reel covers, thumbnails and banners on a Clearly canvas: platform sizes (frame presets), safe zones, phone-readable type, carousel structure, one design rebuilt for every format, and PNG export. Load it before building any social post, carousel, story, thumbnail, banner or ad, or to adapt a design to other platform sizes. Triggers: "instagram post", "carousel", "story", "reel cover", "youtube thumbnail", "linkedin banner", "resize this for every platform". Needs a terminal with the beehaven CLI; in a chat with only the Clearly connector, use the clearly_* tools.
 ---
 
 > **Canvas work goes through the CLI.** Every verb below is a `canvas-act` action:
 > `beehaven call canvas-act '{"compositionId":"<id>","action":"frame.create","args":{"name":"Launch · IG 4:5","preset":"social-portrait"}}'`,
-> or several at once with `{"compositionId":"<id>","batch":[{"action":…,"args":{…}}, …]}`. `image-make`,
-> `brand-tokens` and `canvas-perceive` are `beehaven call <name> '{…}'` too. The same text is the
-> in-app agent's `social-posts` house skill (apps/cloudflare/src/agent/media-skills.ts); keep them identical.
+> or several at once with `{"compositionId":"<id>","batch":[{"action":…,"args":{…}}, …]}`. `brand-tokens`
+> and `canvas-perceive` are `beehaven call <name> '{…}'` too. Clearly runs no AI model for a connected
+> agent (MCP2-57): no image generation, editing or upscaling here — place photos the person supplies.
+> The in-app agent's `social-posts` house skill (apps/cloudflare/src/agent/media-skills.ts) shares this text
+> except for its AI image steps.
 
 # social-posts
 
@@ -30,7 +32,7 @@ TYPE THAT READS ON A PHONE
 A 1080 px post is seen at about a third of its size. Headline 72–120 px, at most about 7 words; supporting line 36–48 px; small print 28 px minimum. One typeface family, two weights. Measure with canvas.measure-text before placing.
 
 LAYOUT
-One focal point per slide: a photo or illustration, one headline, one small brand mark. Brand colours from brand-tokens. Text over a photo needs a calm area, a scrim or a plate (photo-editing skill). Leave the logo small, in a corner, never centred.
+One focal point per slide: a photo or illustration, one headline, one small brand mark. Brand colours from brand-tokens. Text over a photo needs a calm area, a scrim or a plate. Leave the logo small, in a corner, never centred.
 
 CAROUSELS
 2–10 slides of the same size, built as artboards side by side. Slide 1 is the hook (the claim or the question), the middle slides each carry one idea, the last is the call to action. Repeat the same grid, margins and type sizes on every slide. For continuity, carry one shape or line across a seam: draw its two halves at the matching edge of each slide.

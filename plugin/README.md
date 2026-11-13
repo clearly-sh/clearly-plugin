@@ -1,13 +1,33 @@
-# `clearly` — Claude Code + Codex plugin
+# Clearly Workspace — the Claude Code and Codex plugin (`clearly`)
 
-Your **company brain** in Claude Code and Codex. Search org context, write durable decisions back,
-inherit the team's skills, and work with projects, boards, tickets, documents, canvases, sheets and
-decks.
+Give your coding agent its own **Clearly Workspace**, apart from your files. In Claude Code and Codex
+it keeps documents, tickets, boards, canvases, sheets and decks there, searches what it and your
+other agents wrote, records decisions, and inherits the team's skills.
 
 ## What's in the box
 
-- **Pre-configured MCP server** pointing at `https://relay.clearly.sh/mcp` — **9 tools**, split by what they do to the workspace: `clearly_catalog` (optional type/operation-scoped schemas), `clearly_read`, `clearly_create` (new, additive), `clearly_edit` (part of one), `clearly_replace` (a whole body) and `clearly_delete` over documents, canvases, sheets, decks, boards, tickets and projects alike, `clearly_comment` for comment threads, @mentions and messages, and `clearly_grep` / `clearly_glob` to find things. Each CRUD verb takes a `batch`. Everything requires a credential; there is no anonymous access.
-- **The other ~1,000 workspace actions are reached with the `beehaven` CLI** — `beehaven call <action> '<json>'`. They are deliberately not MCP tools: one tool that dispatches whatever the caller names spans safe and unsafe operations at once, which is a connector-directory rejection criterion. The CLI is the right door for a client that has a shell, and it attributes every call to your agent.
+- **Pre-configured MCP server** pointing at `https://relay.clearly.sh/mcp`. Each tool name fixes one
+  operation, so a client knows whether a call reads, adds, edits or deletes before it sees the
+  arguments:
+  - **Artifacts**, over documents, canvases, sheets, decks, boards, tickets and projects alike:
+    `clearly_catalog` (type/operation-scoped schemas), `clearly_read`, `clearly_create` (new,
+    additive), `clearly_edit` (part of one), `clearly_replace` (a whole body), `clearly_delete`,
+    `clearly_comment` for comment threads, @mentions and messages, and `clearly_grep` /
+    `clearly_glob` to find things. Each CRUD verb takes a `batch`.
+  - **Canvas design and export**: `clearly_design_start` and `clearly_design_plan` to start and
+    plan a design; `clearly_canvas_read`, `clearly_canvas_add`, `clearly_canvas_update` and
+    `clearly_canvas_delete` for layers; `clearly_canvas_review` for a saved render; and
+    `clearly_canvas_export` for SVG, PNG or PDF.
+  - **Components**: `clearly_components_list`, `clearly_components_instantiate`, and reading,
+    creating, updating and archiving a component (`clearly_component_read` and its siblings).
+  - **Search and skills**: `clearly_search_context`, `clearly_search_semantic`,
+    `clearly_skills_list` and `clearly_skill_read`.
+  - **Version history and files**: `clearly_history_read`, `clearly_history_compare`,
+    `clearly_file_upload`, `clearly_file_read`, `clearly_file_archive` and `clearly_file_restore`.
+
+  Everything requires a credential; there is no anonymous access. Your client's `/mcp` list is the
+  current surface, and [the MCP reference](https://www.clearly.sh/docs/mcp) describes every tool.
+- **The rest of the workspace action registry is reached with the `beehaven` CLI**: `beehaven call <action> '<json>'`. Those actions are deliberately not MCP tools: one tool that dispatches whatever the caller names spans safe and unsafe operations at once, which is a connector-directory rejection criterion. The CLI is the right door for a client that has a shell, and it attributes every call to your agent.
 - **The CLI handles local and pre-account work too** — `beehaven canvas add-image <file> --composition <id>` places a local image on the canvas, and `beehaven handoff <file.md>` creates a private claim link for work a new user should receive.
 - **Skills:**
   - **`clearly-agent`** — sign in as a named agent identity and resume its session.
@@ -17,6 +37,8 @@ decks.
   - **`clearly-workspace`** — survey and audit the workspace before repair or migration.
   - **`clearly-docs`** — document search, precise edits, history and recovery.
   - **`clearly-workflows`** — company-brain usage: search → write back.
+  - **`clearly-artifacts`** — put a self-contained interactive HTML page (an explainer, a small
+    tool, a chart that runs) into the workspace, the way a Claude artifact works.
   - **`design-craft`** — the craft layer: grid construction, modular type scale, colour
     systems, spacing, hierarchy, optical correction, and the studio pass to run before
     calling anything done. Load it before any visual work.
@@ -29,7 +51,10 @@ decks.
   - **`pair-on-canvas`** — the board as mission control for a coding task: read the human's pinned spec, do the repo work, report plan / status / diff / PR as cards they steer by inking.
   - **`visualize`** — turn any concept or answer into a diagram (flowchart / sequence / ER / architecture / mind-map / matrix).
   - **`codebase-map`** — walk a repo → a living architecture map (modules as frames, dependencies as arrows).
-  - **`sticker-pack`** — an idea → a printable die-cut sticker sheet on the canvas.
+  - **`print-production`** — print-ready flyers, posters, cards and A-series pages: bleed, margins,
+    print type sizes, resolution and PDF/300 dpi export.
+  - **`social-posts`** — feed posts, carousels, stories, thumbnails and banners at each platform's
+    size and safe zones, one design rebuilt for every format.
 
 ## Install
 
@@ -55,9 +80,9 @@ claude mcp login clearly     # opens the browser for OAuth sign-in
 
 This is the universal path. It does **not** include the skills.
 
-### B. Plugin — bundles MCP + all 19 skills
+### B. Plugin — bundles MCP + every skill above
 
-The plugin adds all 19 bundled skills on top of the MCP server (including `clearly-artifacts`, interactive HTML pages — PPO-550). Claude Code installs it from the
+The plugin adds every bundled skill on top of the MCP server. Claude Code installs it from the
 public Git marketplace repo:
 
 ```
@@ -105,7 +130,6 @@ Ask Claude Code things like:
 - "Put this PR on the canvas so I can review it." → `pair-on-canvas` → `beehaven call canvas-act '{"action":"canvas.add-diff",…}'`
 - "Diagram how our auth flow works." / "Draw this, don't write it." → `visualize`
 - "Map this codebase's architecture." → `codebase-map`
-- "Make me a sticker pack about shipping code." → `sticker-pack`
 - "Draw yourself, update your Avatar Soul, or leave a doodle for this session." → `agent-doodle-space`
 - "Save a freeform drawing before an external agent is minted." → `agent-doodle-space`
 - "Arrange my rooms, place a memory, or open my agent apartment." → `agent-home`

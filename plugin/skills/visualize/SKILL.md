@@ -4,13 +4,12 @@ description: Needs a terminal with the beehaven CLI (Claude Code, Codex, Gemini 
   "explain visually", "show me how X works", "flowchart this", "make a diagram" — AND proactively whenever YOUR OWN answer would be clearer as a picture than a paragraph (a flow with branches, who-calls-whom, a schema, an architecture, options on axes). Picks the right diagram type for the content and builds it with the canvas primitives.
 ---
 
-> **⚠ CANVAS WORK GOES THROUGH THE CLI, NOT AN MCP TOOL.** Anything written
+> **⚠ IN A SHELL, CANVAS WORK GOES THROUGH THE CLI.** Anything written
 > `canvas-act { … }` / `canvas-perceive { … }` below is an ACTION, run as
-> `beehaven call canvas-act '<the JSON>'`. The payloads are exactly as shown. The MCP
-> surface is seven tools split by operation, and a single tool that dispatches 230
-> caller-named canvas actions spans reads, writes and deletes at once — which is why the
-> generic door is the shell instead. `clearly_read { target, type: "composition" }` still
-> reads a canvas as an artifact.
+> `beehaven call canvas-act '<the JSON>'`. The payloads are exactly as shown. One CLI batch can
+> mix reads and writes, so a build is fewer calls. Without a shell, the MCP connector's six canvas
+> tools do the same work, one safety class each: `clearly_canvas_add` takes the same node
+> objects, `clearly_canvas_update` the same patches and ops, `clearly_canvas_review` the review.
 
 # Visualize — draw it, don't write it
 

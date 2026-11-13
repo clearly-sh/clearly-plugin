@@ -3,13 +3,12 @@ name: codebase-map
 description: Needs a terminal with the beehaven CLI (Claude Code, Codex, Gemini CLI); in a chat with only the Clearly connector, say so and use the clearly_* tools instead. Walk a code repository and draw a living ARCHITECTURE MAP of it on a Clearly spatial canvas — modules as frames (sized by LOC, colored by layer), key files as nodes, imports/dependencies as arrows — so the big pieces, how they depend on each other, and where the complexity sits all read at a glance. Load this when the user says "map / diagram / visualize this codebase / repo / architecture", "how is this project structured", "draw the dependency graph", "give me an architecture overview", or when you're onboarding to an unfamiliar repo and need to see its shape fast.
 ---
 
-> **⚠ CANVAS WORK GOES THROUGH THE CLI, NOT AN MCP TOOL.** Anything written
+> **⚠ IN A SHELL, CANVAS WORK GOES THROUGH THE CLI.** Anything written
 > `canvas-act { … }` / `canvas-perceive { … }` below is an ACTION, run as
-> `beehaven call canvas-act '<the JSON>'`. The payloads are exactly as shown. The MCP
-> surface is seven tools split by operation, and a single tool that dispatches 230
-> caller-named canvas actions spans reads, writes and deletes at once — which is why the
-> generic door is the shell instead. `clearly_read { target, type: "composition" }` still
-> reads a canvas as an artifact.
+> `beehaven call canvas-act '<the JSON>'`. The payloads are exactly as shown. One CLI batch can
+> mix reads and writes, so a build is fewer calls. Without a shell, the MCP connector's six canvas
+> tools do the same work, one safety class each: `clearly_canvas_add` takes the same node
+> objects, `clearly_canvas_update` the same patches and ops, `clearly_canvas_review` the review.
 
 # Codebase map — repo → spatial architecture diagram
 

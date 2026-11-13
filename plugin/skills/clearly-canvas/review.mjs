@@ -26,13 +26,70 @@ export function assertReceipt(result, { requireChange = false } = {}) {
   return result;
 }
 
-export function rpc(action, payload, options) {
-  const stdout = execFileSync('beehaven', ['call', action, '-'], {
-    input: JSON.stringify(payload), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
-    stdio: ['pipe', 'pipe', 'pipe'], timeout: 120_000,
-  });
-  const result = JSON.parse(stdout);
+/** The JSON object in a CLI reply, tolerating a breadcrumb line before it. */
+export function parseReply(text) {
+  const s = String(text ?? '');
+  const start = s.indexOf('{'), end = s.lastIndexOf('}');
+  if (start < 0 || end < start) return null;
+  try { return JSON.parse(s.slice(start, end + 1)); } catch { return null; }
+}
+
+/**
+ * CDS-164 — SAY WHY A CALL FAILED. `beehaven call` exits non-zero on a refusal but still prints the
+ * worker's reply, and execFileSync's error said only "Command failed: beehaven call canvas-act -":
+ * an agent reviewing a 22-page book could not tell it had passed 17 artboards to a 16-artboard verb.
+ */
+export function describeCallFailure(action, error) {
+  if (error?.code === 'ETIMEDOUT' || (error?.signal === 'SIGTERM' && !error?.status)) {
+    return `${action} timed out after 120 s. The work may still be running on the workspace: read the scene before retrying.`;
+  }
+  const reply = parseReply(error?.stdout);
+  const step = reply?.results?.find?.((r) => r?.ok === false);
+  const message = reply?.error || step?.error || step?.value?.error || reply?.message;
+  const code = reply?.code || step?.code || step?.value?.code;
+  if (message) return `${action} refused${code ? ` (${code})` : ''}: ${message}`;
+  const tail = String(error?.stderr || error?.stdout || '').trim().split('\n').filter(Boolean).slice(-3).join(' ');
+  return `${action} failed${error?.status != null ? ` (exit ${error.status})` : ''}${tail ? `: ${tail}` : ''}`;
+}
+
+export function rpc(action, payload, options, run = execFileSync) {
+  let stdout;
+  try {
+    stdout = run('beehaven', ['call', action, '-'], {
+      input: JSON.stringify(payload), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
+      stdio: ['pipe', 'pipe', 'pipe'], timeout: 120_000,
+    });
+  } catch (error) {
+    throw new Error(describeCallFailure(action, error));
+  }
+  const result = parseReply(stdout);
+  if (!result) throw new Error(`${action} returned no JSON reply: ${String(stdout).trim().slice(0, 200)}`);
   return assertReceipt(result, options);
+}
+
+/** canvas.review-many reviews at most this many artboards per call (the worker refuses more). */
+export const REVIEW_MANY_LIMIT = 16;
+export function chunk(list, size = REVIEW_MANY_LIMIT) {
+  const out = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+/**
+ * CDS-164 — A BOOK LONGER THAN 16 PAGES IS REVIEWED 16 AT A TIME. Each chunk is one review-many
+ * call (one scene read each); the reports come back in the manifest's order, numbered across chunks.
+ */
+export function reviewMany(compositionId, ids, accept = {}, call = rpc) {
+  const reports = [];
+  for (const part of chunk(ids)) {
+    const response = call('canvas-act', { compositionId, action: 'canvas.review-many', args: { ids: part, preview: 'files', ...accept } });
+    const got = response.results?.[0]?.value?.reviews;
+    if (!Array.isArray(got) || got.length !== part.length) {
+      throw new Error(`Incomplete review-many result for artboards ${reports.length + 1}–${reports.length + part.length}; do not claim all artboards passed.`);
+    }
+    reports.push(...got);
+  }
+  return reports;
 }
 
 export function sceneNodes(result) {
@@ -125,7 +182,8 @@ export async function saveReviewPixels(report, prefix, fetchImage = fetch) {
 
 /**
  * `--accept <findings.json>`: findings you have looked at and are keeping, each
- * `{ check, ids: [node IDs], reason }`. They stay visible in the report and return `look`.
+ * `{ check, ids: [node IDs], reason }`, or `{ check, within: "<frame id or name>", reason }` for that
+ * check on everything inside a frame (CDS-165). They stay visible in the report and return `look`.
  * Without this, a deliberate overlap (steam rising out of a bowl) could only be accepted by
  * hand-writing the canvas.review call — agents did exactly that (MCP2-20).
  */
@@ -133,10 +191,11 @@ export function takeAccept(argv) {
   const i = argv.indexOf('--accept');
   if (i < 0) return { argv, accept: undefined };
   const file = argv[i + 1];
-  if (!file || file.startsWith('--')) throw new Error('--accept needs a JSON file: [{"check":"text-over-image","ids":["…"],"reason":"…"}]');
+  if (!file || file.startsWith('--')) throw new Error('--accept needs a JSON file: [{"check":"text-over-image","ids":["…"],"reason":"…"}] or [{"check":"overflow","within":"<frame>","reason":"…"}]');
   const accept = JSON.parse(readFileSync(file, 'utf8'));
-  if (!Array.isArray(accept) || !accept.every(a => a && typeof a.check === 'string' && Array.isArray(a.ids) && a.ids.length && typeof a.reason === 'string' && a.reason.trim())) {
-    throw new Error('--accept file must be an array of { check, ids: [node IDs], reason } with a non-empty reason.');
+  const layers = (a) => (Array.isArray(a.ids) && a.ids.length > 0) || (a.ids === undefined && typeof a.within === 'string' && a.within.trim() !== '');
+  if (!Array.isArray(accept) || !accept.every(a => a && typeof a.check === 'string' && layers(a) && typeof a.reason === 'string' && a.reason.trim())) {
+    throw new Error('--accept file must be an array of { check, ids: [node IDs], reason } or { check, within: "<frame id or name>", reason }, each with a non-empty reason.');
   }
   return { argv: argv.filter((_, j) => j !== i && j !== i + 1), accept };
 }
@@ -151,9 +210,7 @@ export async function main(argv = process.argv.slice(2)) {
     const [compositionId, manifest, directory] = args;
     const ids = JSON.parse(readFileSync(manifest, 'utf8'));
     if (!Array.isArray(ids) || !ids.length) throw new Error('The manifest must be a non-empty artboard ID/name array.');
-    const response = rpc('canvas-act', { compositionId, action: 'canvas.review-many', args: { ids, preview: 'files', ...accept } });
-    const reports = response.results?.[0]?.value?.reviews;
-    if (!Array.isArray(reports) || reports.length !== ids.length) throw new Error('Incomplete review-many result; do not claim all artboards passed.');
+    const reports = reviewMany(compositionId, ids, accept);
     const saved = [];
     for (let i = 0; i < reports.length; i++) saved.push(await saveReviewPixels(reports[i], resolve(directory, `${String(i + 1).padStart(2, '0')}-${String(ids[i]).replace(/[^a-z0-9_-]/gi, '-')}`)));
     process.stdout.write(JSON.stringify(saved, null, 2) + '\n');

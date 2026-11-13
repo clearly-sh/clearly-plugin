@@ -2,8 +2,9 @@
 name: clearly-docs
 description: >-
   Read, search, edit and recover a company's documents in a Clearly workspace.
-  Use the seven-tool MCP filesystem for ordinary work; use the `beehaven` CLI
-  only for document history, diffs, and restore. Load this whenever the answer
+  Use the MCP filesystem tools (clearly_glob, clearly_grep, clearly_read,
+  clearly_edit…) for ordinary work; use the `beehaven` CLI only for document
+  history, diffs, and restore. Load this whenever the answer
   depends on what the company has written down, or when you are about to write
   something down for it. Triggers: "what do our docs say", "find the doc about
   X", "update the spec", "write this up", "add it to the docs", "has this
@@ -100,6 +101,42 @@ whatever you last read, overwriting anything the human changed in between.
 - `clearly_replace` does not accept `expected_content` or a commit-message field. If you must replace
   a whole existing document, re-read it immediately before writing and verify the returned body.
   Prefer `clearly_edit` whenever a precise passage change can express the job.
+
+## Formatting a document (PRDs, specs, memos)
+
+A document renders like a Google Doc: Arial 11pt, 1.15 line spacing, Google's heading sizes, and no space
+between blocks except what you write. Write the body in `markdown`; switch to `html` only for what markdown
+cannot say.
+
+**Markdown**
+- `<!-- clearly-style:title -->` on the line above `# Name` makes the Title; `<!-- clearly-style:subtitle -->`
+  above `## Line` the Subtitle. `#` to `######` are Headings 1-6. Numbered headings ("1. Summary") are spaced
+  exactly like plain ones.
+- A blank line between two paragraphs, lists, tables, quotes or code blocks is an empty line on the page —
+  put one wherever you would press Enter twice in Google Docs. None is needed next to a heading.
+- `1.` lists keep their numbers: a list that resumes at `3.` after a paragraph continues at 3. Indent 2-4
+  spaces to nest (1. a. i. and bullets ● ○ ■). `- [ ]` / `- [x]` is a checklist.
+- GFM tables: the first row is the header; `:---:` centres a column, `---:` right-aligns it.
+- `**bold**`, `*italic*`, `~~strike~~`, `==highlight==`, `` `code` ``, `[text](https://…)`, and inline
+  `<u>`, `<sub>`, `<sup>`, `<br>`, `<span style="color: #dc2626">…</span>`,
+  `<span style="background-color: #fef08a">…</span>`. Any other HTML in markdown shows as text.
+- `> text` is a quote; `> [!NOTE]` (TIP, IMPORTANT, WARNING, CAUTION) opens a callout with that bold label.
+- Fenced code (```` ```ts ````), `---` for a horizontal line, `[TOC]` for a table of contents (filled from
+  Headings 1-3 when the document opens), `<!-- pagebreak -->` for a page break, and
+  `<!-- clearly-align:center -->` (left, right, justify) on the line above a paragraph or heading to align it.
+
+**HTML** (send `html` instead of `markdown`) reaches every option the editor has:
+`<span style="font-size: 14pt">`, `<span style="font-family: Georgia">`, `<p style="padding-top: 10pt;
+padding-bottom: 10pt">` (space before/after), `<p data-line-spacing="1.5">`, `<p style="margin-left: 36pt">`
+(indent), `<p style="text-align: justify">`, `<mark data-color="#bfdbfe" style="background-color: #bfdbfe">`,
+`<th colwidth="120">` (column width), `<ul data-type="taskList"><li data-type="taskItem" data-checked="true"><p>…</p></li></ul>`,
+`<div data-toc></div>`, `<div data-type="page-break"></div>`, `<h1 class="doc-title">`, `<h2 class="doc-subtitle">`.
+An empty line is `<p></p>`.
+
+**A PRD, the way big-tech teams write one:** Title, then a Subtitle with team · status · version; a
+two-column table of Owner, Status, Reviewers and Target launch; `[TOC]`; then Summary, Problem, Goals and
+Non-goals (a checklist), Requirements (a table of ID, requirement, priority, notes), User experience, Metrics
+(a table of baseline and target), Launch plan (a numbered list), Risks and open questions (callouts), Appendix.
 
 ## Comments and @mentions — say it beside the work, not instead of it
 

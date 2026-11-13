@@ -170,13 +170,13 @@ The same rules the in-app assistant works to (canvas-catalog returns them as `te
 - VARIABLES: use the brand by name, not by value: in canvas.create-node and frame.create write fill: "brand/accent", stroke: "brand/line", radius: "brand/radius", autoLayout: { gap: "brand/spacing", padding: "brand/spacing" }, and on text textStyle: "brand/heading" (or "brand/body"), which sets family, weight, size, line height and letter spacing together from the brand's type role. Each binds, so the layer follows the canvas brand and a switch of brand; "var/<name>" reaches a workspace variable (text: "var/product/name", visible: "var/flags/promo"). A dark version of a frame is variableModes: { brand: "dark" } on it, not new colours. canvas.variable binds existing layers (op "bind", "apply-style", "set-mode"); op "list" shows every variable and style. A typed value detaches.
 - GRADIENTS: gradient { kind, angle, stops: [{ offset, color }] } replaces the solid fill. angle is the direction the colour travels: 0 = left to right, 90 = top to bottom, 45 = top-left to bottom-right (not CSS degrees). Use two or three stops from the brand palette, and keep text off a busy gradient or check its contrast in canvas.review.
 - SHADOWS AND BLUR: effects on any node. A soft card shadow is { type: "drop-shadow", x: 0, y: 4, blur: 16, spread: 0, color: "#0000001F" }; frosted glass is { type: "background-blur", blur: 16 }. Never fake a shadow with an extra rectangle.
-- DRAWING: build every mark, icon, illustration and diagram shape from native layers, as a designer does in Figma, never as one generated SVG file. Primitives are canvas.create-node rect and ellipse; curves are pen paths, vector.create { name, parentId, d, fill or stroke, strokeWidth }: write d as SVG path data (M, C, Z), native editable points in far fewer tokens than points: [{ x, y, hIn?, hOut? }] (hIn/hOut are absolute control points); few anchors, smooth curves. It also takes shape: petal|circle|polygon|star|arc|spiral with cx, cy and sizes; strokeCap/strokeJoin apply. Reshape in place with canvas.update-nodes { ids, patch: { points | d | shape } }. Draw a repeated part once: canvas.repeat { id, count, around | cx, cy } turns one petal into a flower; canvas.rotate { ids, angle, cx, cy }; canvas.boolean { ids, op: "union" | "subtract" | "intersect" | "exclude" } (exact, editable operands). Work back to front: ground, big silhouettes in flat brand colours, then features, then details and highlights; check the silhouette in canvas.review before detailing. Name layers by part ("fox/ear-left"), group each figure with canvas.group { ids, name } and set overlap with canvas.order { ids, op }. Keep one stroke weight per drawing. Photographic or painterly imagery is a placed raster. Raw SVG stays supported but is never the default: when an SVG is asked for, write the markup yourself as an svg node, canvas.create-node { type: "svg", name, w, h, svg } with <svg viewBox="0 0 W H"> matching w and h, or import existing markup the same way; never an SVG generation pipeline.
+- DRAWING: build every mark, icon, illustration and diagram shape from native layers, as a designer does in Figma, never as one generated SVG file. Primitives are canvas.create-node rect and ellipse; curves are pen paths, vector.create { name, parentId, d, fill or stroke, strokeWidth }: write d as SVG path data (M, C, Z), native editable points in far fewer tokens than points: [{ x, y, hIn?, hOut? }] (hIn/hOut are absolute control points); few anchors, smooth curves. It also takes shape: petal|circle|polygon|star|arc|spiral with cx, cy and sizes; strokeCap/strokeJoin apply. Reshape in place with canvas.update-nodes { ids, patch: { points | d | shape } }: its origin stays fixed by default; explicit coordinateSpace:"parent"|"world" positions the supplied geometry. Draw a repeated part once: canvas.repeat { id, count, around | cx, cy } turns one petal into a flower; canvas.rotate { ids, angle, cx, cy }; canvas.boolean { ids, op: "union" | "subtract" | "intersect" | "exclude" } (exact, editable operands). Work back to front: ground, big silhouettes in flat brand colours, then features, then details and highlights; check the silhouette in canvas.review before detailing. Name layers by part ("fox/ear-left"), group each figure with canvas.group { ids, name } and set overlap with canvas.order { ids, op }. Keep one stroke weight per drawing. Photographic or painterly imagery is a placed raster. Raw SVG stays supported but is never the default: when an SVG is asked for, write the markup yourself as an svg node, canvas.create-node { type: "svg", name, w, h, svg } with <svg viewBox="0 0 W H"> matching w and h, or import existing markup the same way; never an SVG generation pipeline.
 - COMPUTED GEOMETRY: shapes from math (radial petals, spirals, grids) are computed and drawn in ONE call: canvas-act { compositionId, script } runs JavaScript with geo.petal/circle/arc/star/polygon/spiral/smooth/rotate/radial/grid/bounds (degrees, 0 = 3 o'clock, clockwise) and a read-only scene list, then applies the { action, args } steps it returns. Never copy numbers from one tool result into another call. A new top-level artboard goes beside or below what scene already holds (or leave out both x and y), never at 0,0 over an existing one.
 - SHEETS: several concepts or variants go on canvas.sheet { name, title, subtitle, cards or count, cols, cardW, cardH }: a live wrap grid of card frames that own their captions, so rows never overlap. Draw into a card with parentId = its id.
 - MEASURE: answer spacing, overlap and alignment questions with canvas.measure { frame } or { ids } and quote its numbers, never from memory or a preview.
 - REFERENCES: canvas.link {id:<exact frame/item id>} returns a stable URL and Markdown for tickets, documents, comments and inbox refs. Use the returned link instead of a screenshot or a guessed canvas URL. It preserves the parent canvas permissions; rename/move retains the layer id.
 - PLACEHOLDERS: until real imagery exists, draw a native placeholder at the final size in a muted brand tone, never a flat accent block: a rect with the slot radius plus a simple motif (an ellipse sun, a vector.create mountain), grouped with canvas.group and named "<section> image placeholder", with any label in its own text node.
-- SECTIONS: one frame per page section, named exactly as its ticket says, inside the page artboard. Build a section in one canvas-act batch that ends with canvas.review of the artboard and carries ticket: { id: "<its key>", status: "done", resolution: "<what changed>" }. The ticket moves only when that review is clean or look; result.ticket says whether it did. Then start the next section.
+- SECTIONS: one frame per page section, named exactly as its ticket says, inside the page artboard. Build a section in one canvas-act batch that ends with canvas.review of the artboard and carries ticket: { id: "<its key>", status: "done", resolution: "<what changed>" }. The ticket moves only when that review is clean or look; result.ticket says whether it did. This verifies structure, not intended placement: inspect the returned pixels before recording a visual placement claim. Use in-review while visual verification is pending. Then start the next section.
 
 Use `arrow.create {from,to,routing,label}` for connected diagrams, so arrows remain bound
 when nodes move. Draw custom vector details natively (shapes, vector.create pen paths); raw SVG only imports an existing file. Keep labels as
@@ -236,10 +236,10 @@ the backing shows through as dark wedges at the corners.
 ### Images from MCP
 
 A connector-only agent places an image already reachable by an absolute URL (or a
-`data:` URI) as an `image` node in `clearly_canvas_add_nodes`:
+`data:` URI) as an `image` node in `clearly_canvas_add`:
 `{id,type:"image",name,src,x,y,w,h,fit:"contain",parentId?}`. Use PNG or JPEG: the headless
 review cannot draw WebP yet and does not say so (CAN2-188), so a WebP image looks blank in the
-review PNG while the editor shows it. `clearly_canvas_update_nodes`
+review PNG while the editor shows it. `clearly_canvas_update`
 changes an existing image's `src`, `fit` or geometry. For a local file in a shell, use the
 CLI upload path first.
 
@@ -286,12 +286,21 @@ MCP's artifact tools are split by operation:
   node array — pass `expectedRev` from the read.
 - `clearly_edit` patches existing nodes with `changes:{ids,patch}`.
 
-The connector also has native canvas tools for agents without a shell, batched per kind of
-step rather than mixed (MCP2-22): `clearly_canvas_add_nodes` builds a section per call (up to
-300 frames, shapes, text, pen paths and groups of its own new layers),
-`clearly_canvas_update_nodes {edits:[{ids,patch}]}` revises many layers at once,
-`clearly_canvas_measure_text {texts:[…]}` measures several lines, and
-`clearly_canvas_review` returns the saved artboard as an MCP image to inspect. There is no
-`clearly_canvas_act`: a mixed batch is the CLI's `canvas-act`. In a shell, use the CLI; it
-is fewer calls for the same scene. Do not claim the design was visually checked from scene
-JSON alone.
+The connector also has six native canvas tools for agents without a shell, one per safety
+class, each call one batch and one revision (MCP2-46):
+
+- `clearly_canvas_add` builds a section per call: `nodes` (up to 300 frames, shapes, text,
+  images, pen paths and groups of its own new layers), then `ops` that add derived layers
+  (`connect`, `duplicate`, `repeat`, `place`, `import`, `import-svg`, `sheet`).
+- `clearly_canvas_update` changes existing layers: `edits:[{ids,patch}]`, then `ops` in order
+  (`patch`, `group`, `wrap`, `auto-layout`, `arrange`, `order`, `flip`, `rotate`, `scale`,
+  `boolean`, `variable`, `link` / `unlink` / `set-start`, and the vertex edits).
+- `clearly_canvas_delete` deletes layers or variables, with `expectedRev`.
+- `clearly_canvas_read` reads layers, or one `view`: `inspect`, `measure`, `text`, `fonts`,
+  `vectors`, `prototype`, `variables`, `live`, `table`.
+- `clearly_canvas_review` returns the saved artboard as an MCP image to inspect.
+- `clearly_canvas_export` writes an SVG, PNG or PDF file.
+
+The ops map to the CLI's `canvas-act` actions one for one. In a shell, use the CLI; a
+`canvas-act` batch can also mix reads with writes. Do not claim the design was visually
+checked from scene JSON alone.

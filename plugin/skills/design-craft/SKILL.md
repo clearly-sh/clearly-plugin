@@ -59,7 +59,11 @@ convenience; it is what makes a composition read as ordered rather than arranged
 **Construct it in this order, every time:**
 
 1. **Canvas** — pick the real output size. 1080×1350 (social 4:5) · 1080×1920 (story 9:16) ·
-   1920×1080 (deck/desktop) · 1440×1024 (web) · 2480×3508 (A4 at 300dpi).
+   1920×1080 (deck/desktop) · 1440×1024 (web) · a PHYSICAL page for print:
+   `canvas.add-artboard { preset: "a4" }` is 793.7×1122.5 units (96 per inch; 1 pt = 1.333
+   units). Never build print at "2480×3508 for 300 dpi": DPI is chosen at export, and a page
+   built at 300 px/in prints 3.1× too large. On a print page, set margins, columns, gutter and
+   a baseline in mm and pt with `canvas.layout-grid` and place on the numbers it returns.
 2. **Margin** — the single biggest lever on whether it looks professional. Start at
    **6–8% of the short edge**. On 1080 wide that is **72px**. Go bigger for editorial (10%),
    never smaller than 4% except for a deliberate full-bleed.

@@ -47,7 +47,10 @@ A composition is done when every requested artboard meets all five conditions:
    type below the artboard's legible floor, missing media, text overflowing its box,
    placeholder copy. Fix it. For an intentional finding, use
    `accept:[{check,ids:[node IDs],reason}]`; one rule may name every layer with the same
-   deliberate finding. Accepted findings stay visible and return `look`.
+   deliberate finding, and `{check,within:"<frame>",reason}` accepts that check for everything
+   inside one frame. A frame whose crop is the artwork (a bleed, a bloom cut by its tile) is
+   marked `artwork:true`: shapes it crops become info, while text or frames that spill it still
+   fail. Accepted findings stay visible and return `look`.
    Legacy `ignore` can suppress multiple checks and is not an unconditional pass.
 2. **Every `look` finding was looked at**: type-size and palette sprawl, near-miss
    alignment, copy against the trim, text over imagery. Act on it or say why not.
@@ -294,8 +297,10 @@ It invokes `canvas.review` on one persisted snapshot and returns:
 For several artboards, write their IDs/names as a JSON array and use:
 `node <skill-directory>/review.mjs --many <composition-id> <ids.json> <output-directory>`.
 This uses `canvas.review-many`: one scene read, separate findings per artboard and compact
-preview handles. Review only artboards changed since their verified snapshot. The helper versions
-existing output paths so before/after evidence is retained.
+preview handles. It takes 16 artboards per call, so the helper reviews a longer list 16 at a time
+and numbers the reports in manifest order. Review only artboards changed since their verified
+snapshot. The helper versions existing output paths so before/after evidence is retained. A refused
+call prints the worker's own error and code.
 
 The helper prints the verdict and every finding. Work until the verdict is `clean` or
 `look`, as described in the studio bar above. If the installed worker lacks `canvas.review`,
@@ -306,8 +311,12 @@ A deliberate finding (say why in the handoff): write the findings you are keepin
 pass it to the same helper. They stay visible in the report and return `look`.
 
 ```json
-[{"check":"text-over-image","ids":["<text-id>","<image-id>"],"reason":"Intentional type over this photograph; rendered contrast was inspected."}]
+[{"check":"text-over-image","ids":["<text-id>","<image-id>"],"reason":"Intentional type over this photograph; rendered contrast was inspected."},
+ {"check":"button-label-alignment","within":"<palette frame>","reason":"Swatch chips caption their step in a corner."}]
 ```
+
+A rule matches a finding only when it names every layer the finding names (read `ids` in the
+saved JSON first), or when all of them sit inside its `within` frame.
 
 ```sh
 node <skill-directory>/review.mjs <composition-id> <frame> canvas-review/02 --accept accepted.json

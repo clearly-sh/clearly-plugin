@@ -28,7 +28,8 @@ write is refused with a message naming the missing scope.
 
 ## 2. Check it worked
 
-`/mcp` should list **clearly** as **Authenticated** with **7 tools**.
+`/mcp` should list **clearly** as **Authenticated**, with tools such as `clearly_read`,
+`clearly_create` and `clearly_canvas_add`.
 
 Then ask, in plain language:
 
@@ -65,7 +66,7 @@ the checks written out.
 
 ## What you get
 
-**Nine tools**, split by what they do rather than by what they act on:
+Tools split by what they do rather than by what they act on. The artifact tools:
 
 | tool | does |
 |---|---|
@@ -86,8 +87,13 @@ uniform same-operation `batch`; catalog does not.
 Read and delete directly. Before a type-specific write or edit, call
 `clearly_catalog { type, operation }` for that one lazy machine-readable schema.
 
-The workspace has roughly a thousand further actions — the spatial canvas, the Company Brain,
-skills, scheduling. They are reached with the **`beehaven` CLI**, not as tools:
+The same connection has dedicated tools for canvas design and export (`clearly_design_start`,
+`clearly_canvas_add`, `clearly_canvas_review`, `clearly_canvas_export` and their siblings),
+components, search and skills, version history and files; the
+[MCP reference](https://www.clearly.sh/docs/mcp) describes each one.
+
+The rest of the workspace action registry (the Company Brain write verbs, scheduling and the full
+canvas action catalog) is reached with the **`beehaven` CLI**, not as tools:
 `beehaven call canvas-act '{"action":"canvas.add-text",…}'`, `beehaven actions` to list them.
 That split is deliberate: a single tool that dispatches whatever the caller names spans safe and
 unsafe operations at once, which is a connector-directory rejection criterion — so the generic
