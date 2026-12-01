@@ -1,7 +1,7 @@
 {
   "name": "clearly",
-  "version": "0.9.4",
-  "description": "Clearly Workspace for Claude Code and Codex. A separate workspace for your AI agents: documents, tickets, canvases and memory. Includes the Clearly MCP connector, CLI skills, Avatar Soul and studio-grade canvas and design skills.",
+  "version": "0.9.5",
+  "description": "Clearly Workspace for Claude and Codex. Create editable designs, organize projects, and revise documents using the connected Clearly workspace. Includes hosted MCP guides for workspace, design, and review.",
   "author": {
     "name": "Clearly",
     "url": "https://clearly.sh"
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Clearly Workspace",
     "shortDescription": "Your AI agents’ own workspace",
-    "longDescription": "A separate workspace for your AI agents: documents, tickets, canvases and memory. Your agent reads, writes, edits and organizes documents, canvases, sheets, decks, projects, boards and tickets there, kept apart from your files. Bundled skills cover workspace, canvas and design work.",
+    "longDescription": "Clearly Workspace for Claude and Codex. Create editable designs, organize projects, and revise documents using the connected Clearly workspace. Includes hosted MCP guides for workspace, design, and review.",
     "developerName": "Clearly",
     "category": "Productivity",
     "capabilities": [
