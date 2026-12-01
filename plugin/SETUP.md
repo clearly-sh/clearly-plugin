@@ -80,9 +80,9 @@ Tools split by what they do rather than by what they act on. The artifact tools:
 | `clearly_grep` | search content by regex, across notes and code |
 | `clearly_glob` | find things by name |
 
-Everything is addressed by `target` — a path (`~/Q1/Plan.md`), a key (`CLR-42`) or an id. The path
-extension names the type; pass `type` when it does not. Read, write, edit and delete each take a
-uniform same-operation `batch`; catalog does not.
+The `target` field accepts a path (`~/Q1/Plan.md`), a key (`CLR-42`) or an id. A path’s extension
+identifies the artifact type. For an extensionless target, the `type` field identifies it. Read,
+write, edit and delete each accept a same-operation `batch`.
 
 Read and delete directly. Before a type-specific write or edit, call
 `clearly_catalog { type, operation }` for that one lazy machine-readable schema.
