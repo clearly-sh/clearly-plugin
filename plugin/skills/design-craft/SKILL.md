@@ -222,7 +222,7 @@ separate work that is *measured* from work that *looks* right.
 ## 7. THE STUDIO PASS — run this before you say it is done
 
 ⚠⚠ **A check reads the DATA. It cannot see that the work is ugly.** Run
-`canvas.review {ids:[<artboard>]}` (or clearly-canvas's `review.mjs`). Its `verdict` and
+`canvas.review {ids:[<artboard>]}` (or `beehaven canvas review`, which saves the PNG to disk). Its `verdict` and
 `craft` findings measure the boxes marked **✓** below. Then open the PNG it returns and
 judge the rest by eye. On a real build, looking caught four defects that every automated
 check called clean.

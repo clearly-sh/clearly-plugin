@@ -133,10 +133,44 @@ padding-bottom: 10pt">` (space before/after), `<p data-line-spacing="1.5">`, `<p
 `<div data-toc></div>`, `<div data-type="page-break"></div>`, `<h1 class="doc-title">`, `<h2 class="doc-subtitle">`.
 An empty line is `<p></p>`.
 
-**A PRD, the way big-tech teams write one:** Title, then a Subtitle with team · status · version; a
-two-column table of Owner, Status, Reviewers and Target launch; `[TOC]`; then Summary, Problem, Goals and
-Non-goals (a checklist), Requirements (a table of ID, requirement, priority, notes), User experience, Metrics
-(a table of baseline and target), Launch plan (a numbered list), Risks and open questions (callouts), Appendix.
+**House style — every durable document reads like a big-tech company wrote it.** PRDs, design docs,
+proposals, postmortems, runbooks, reviews, and plans — matching Google, Amazon, Meta, and Stripe internal standards:
+
+1. `<!-- clearly-style:title -->` above `# Name` for the Title, and `<!-- clearly-style:subtitle -->` above
+   `## <Document type> · <Team or Area>`.
+2. Right under the Subtitle, a vertical key-value metadata block (one fact per line, never a one-row horizontal
+   table and never YAML front matter): `**Author:** …`, `**Status:** <span style="background-color: #fef7e0">Draft</span>`,
+   `**Reviewers:** …`, `**Last Updated:** …`, plus type-specific fields (Target Launch, Severity, Decision Needed By).
+   Status uses a Google Docs-style tinted chip: Draft `<span style="background-color: #fef7e0">Draft</span>`,
+   In Review `#e8f0fe`, Approved `#e6f4ea`, Superseded/Deprecated `#f1f3f4`.
+3. `> **TL;DR** …` (two or three sentences stating the bottom line up front), followed by `[TOC]` on long
+   multi-section specs (PRDs, design docs, postmortems, runbooks, research syntheses — never on one-pagers or short notes).
+4. Sections are numbered Heading 1 (`# 1. …`) with Heading 2 subsections (`## 1.1 …`) in specs and technical
+   documents (PRDs, design docs, ADRs, proposals, postmortems, runbooks, experiment plans, research syntheses, theses)
+   so reviewers can cite "§4.2". Operational documents (meeting notes, status updates, retros, roadmaps, OKRs, 1:1s,
+   standups) and Amazon's narrative PR/FAQ are not numbered.
+5. Anything with multiple attributes is a structured table: requirements (ID, requirement, priority P0/P1/P2,
+   acceptance criteria), metrics (metric, tier, baseline, target, source), risks (risk, likelihood, impact,
+   mitigation, owner), open questions (question, owner, due date, status), action items (action item, owner,
+   due date, status), timelines.
+6. Callouts only for what a reader must not miss: `> [!NOTE]` for standing context (e.g. blameless policy,
+   append-only), `> [!IMPORTANT]` for a decision needed, `> [!WARNING]` for a blocking risk, `> [!CAUTION]` for
+   destructive 3am actions.
+7. Highlight sparingly — a status chip, a decision, or a key metric shift.
+8. Prose is concrete and scannable: numbers with units and dates, owners by name, no filler, no emoji, no "TBD"
+   left in shared documents. Delete grey italic guidance as you fill each section.
+9. Formal specs (PRDs, design docs, proposals) close with Sign-off and Revision History.
+
+A note or a quick log stays light: a Title and the content.
+
+**Templates.** Nineteen document types have a skeleton already in this style (prd, design, adr, proposal,
+prfaq, thesis, experiment, research, postmortem, runbook, meeting-notes, decision-log, status, retro, roadmap,
+okr, one-on-one, standup, and a project one-pager; list them for the exact ids). Fetch it before writing one of them — with the CLI,
+`beehaven call document-template '{"template":"prd","title":"Checkout redesign"}'` (no `template` lists them);
+over MCP, `clearly_read { type: "document", target: "@template:prd", title: "Checkout redesign" }`. It creates
+nothing: fill it in, replace every `<placeholder>`, delete each grey guidance line as you write its section,
+then create the document once with the filled body. Below a template's floor, write a paragraph in an
+existing note instead.
 
 ## Comments and @mentions — say it beside the work, not instead of it
 

@@ -111,7 +111,7 @@ beehaven call canvas-act @/tmp/plan.json > /tmp/plan-result.json   # check ok, r
 ## 4. Review it like any composition
 
 ```sh
-node <skill-directory>/review.mjs <composition-id> plan /tmp/plan-review/plan
+beehaven canvas review <composition-id> plan /tmp/plan-review/plan
 ```
 
 Work until the verdict is `clean` or `look` (see the studio bar in SKILL.md), then open the

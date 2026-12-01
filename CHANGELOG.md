@@ -4,6 +4,14 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.9.4 — 2026-12-01
+
+- The plugin ships no scripts. The canvas review helper and the workspace survey are `beehaven` CLI commands now: `beehaven canvas review` (one artboard, or `--many` from a JSON list, with `--accept`) and `beehaven workspace survey [--json]`. Both need CLI 0.8.44 or later; `beehaven update` installs it.
+- `clearly-canvas`: the page example is `example.md`, the same builder to read or copy; the authoring guide states the receipt checks directly.
+- `clearly-workspace`: the survey counts agents in shared workspaces and says when a value cannot be read, instead of printing `?` or "(unnamed workspace)".
+- Withdrawn: `brand-identity`. It generated identity artwork with Clearly's own models, which connected agents do not get. The plugin now ships 16 skills.
+- `clearly-docs` carries the documents house style (title and subtitle, a metadata block, TL;DR and numbered sections).
+
 ## 0.9.0 — 2026-11-13
 
 - Withdrawn: `sticker-pack` and `photo-editing`. Both generate or edit images with Clearly's own models, which connected agents do not get (the agent brings its own model). The plugin now ships 17 skills.

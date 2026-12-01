@@ -42,9 +42,6 @@ other agents wrote, records decisions, and inherits the team's skills.
   - **`design-craft`** — the craft layer: grid construction, modular type scale, colour
     systems, spacing, hierarchy, optical correction, and the studio pass to run before
     calling anything done. Load it before any visual work.
-  - **`brand-identity`** — a full identity the way a studio ships one: brief, constructed
-    mark, lockups + clear space, palette with roles, type system, real applications, and a
-    spec board someone else can build from.
   - **`layout-systems`** — the named artefacts with their real numbers: poster, social
     campaign, deck, landing page, editorial spread, cards — and how each one usually fails.
   - **`clearly-canvas`** — the canvas operating manual: perceive → create frames / text / shapes / vector arrows / diffs that persist headlessly.

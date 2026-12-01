@@ -1,6 +1,6 @@
 ---
 name: clearly-workspace
-description: Needs a terminal with the beehaven CLI (Claude Code, Codex, Gemini CLI); in a chat with only the Clearly connector, say so and use the clearly_* tools instead. Understand and audit a Clearly workspace from the terminal — what it holds (documents, projects, boards, tickets, thoughts, files, agents), who authored what, and which known data defects are present. Run `survey.mjs` for the whole picture in one command. TRIGGER when the user asks "what is in this workspace", "how big is this workspace", "audit / survey / check the workspace", "what have my agents made", "is anything broken in here", "who created these", or before any cleanup, migration or backfill — the survey is what tells you whether a repair is needed and whether it worked. NOT for editing documents (use `document-*`) or drawing on a canvas (use clearly-canvas).
+description: Needs a terminal with the beehaven CLI (Claude Code, Codex, Gemini CLI); in a chat with only the Clearly connector, say so and use the clearly_* tools instead. Understand and audit a Clearly workspace from the terminal — what it holds (documents, projects, boards, tickets, thoughts, files, agents), who authored what, and which known data defects are present. Run `beehaven workspace survey` for the whole picture in one command. TRIGGER when the user asks "what is in this workspace", "how big is this workspace", "audit / survey / check the workspace", "what have my agents made", "is anything broken in here", "who created these", or before any cleanup, migration or backfill — the survey is what tells you whether a repair is needed and whether it worked. NOT for editing documents (use `document-*`) or drawing on a canvas (use clearly-canvas).
 ---
 
 # clearly-workspace — know what you are standing in
@@ -20,9 +20,11 @@ databases, and every number below is meaningless if you are on the one you did n
 ## The whole workspace in one command
 
 ```bash
-node ~/.claude/skills/clearly-workspace/survey.mjs          # human-readable
-node ~/.claude/skills/clearly-workspace/survey.mjs --json   # for further processing
+beehaven workspace survey          # human-readable
+beehaven workspace survey --json   # for further processing
 ```
+
+It needs beehaven CLI 0.8.44 or later. An older CLI prints the table overview instead; run `beehaven update`.
 
 It prints the workspace name, its key prefix, counts of every content kind, a
 **needs-attention** block, and documents-by-author.
@@ -35,9 +37,9 @@ round trips, and three of the coercions are traps that fail *silently*:
 - **Archived rows still satisfy most defect queries.** Counting body-less documents without
   a live filter reports problems that were already resolved by archiving.
 - **An unreadable table and an empty table both return 0** unless you check for the error.
-  The script prints `?` plus the reason instead.
+  The survey prints `?` plus the reason instead.
 
-Every one of those produced a wrong number on this workspace before the script existed.
+Every one of those produced a wrong number on this workspace before the survey existed.
 
 ## What the needs-attention flags mean
 

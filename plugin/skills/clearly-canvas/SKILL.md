@@ -281,10 +281,11 @@ Keep review notes and status outside the delivered artwork. Use
 Render each final artboard, not just the board overview. A thumbnail catches hierarchy;
 a detail view catches collisions, wrapping, cropping and legibility.
 
-The bundled helper saves pixels directly to disk so base64 does not fill your context:
+`beehaven canvas review` saves pixels directly to disk so base64 does not fill your context
+(beehaven CLI 0.8.44 or later; if it prints the canvas usage instead of a review, run `beehaven update`):
 
 ```sh
-node <skill-directory>/review.mjs <composition-id> <frame-id-or-unique-name> canvas-review/01
+beehaven canvas review <composition-id> <frame-id-or-unique-name> canvas-review/01
 # Open the returned PNG using your image-viewing tool; read the JSON findings.
 ```
 
@@ -295,20 +296,20 @@ It invokes `canvas.review` on one persisted snapshot and returns:
 - the placeholder/overflow audit, measured text fit, and a preview PNG.
 
 For several artboards, write their IDs/names as a JSON array and use:
-`node <skill-directory>/review.mjs --many <composition-id> <ids.json> <output-directory>`.
+`beehaven canvas review --many <composition-id> <ids.json> <output-directory>`.
 This uses `canvas.review-many`: one scene read, separate findings per artboard and compact
-preview handles. It takes 16 artboards per call, so the helper reviews a longer list 16 at a time
+preview handles. It takes 16 artboards per call, so the command reviews a longer list 16 at a time
 and numbers the reports in manifest order. Review only artboards changed since their verified
-snapshot. The helper versions existing output paths so before/after evidence is retained. A refused
+snapshot. The command versions existing output paths so before/after evidence is retained. A refused
 call prints the worker's own error and code.
 
-The helper prints the verdict and every finding. Work until the verdict is `clean` or
+The command prints the verdict and every finding. Work until the verdict is `clean` or
 `look`, as described in the studio bar above. If the installed worker lacks `canvas.review`,
 use a real frame ID with `--perceive` for a preview-only check and run the text measurement
 and audit separately. A failed or missing render means visual verification is incomplete.
 
 A deliberate finding (say why in the handoff): write the findings you are keeping to a file and
-pass it to the same helper. They stay visible in the report and return `look`.
+pass it to the same command. They stay visible in the report and return `look`.
 
 ```json
 [{"check":"text-over-image","ids":["<text-id>","<image-id>"],"reason":"Intentional type over this photograph; rendered contrast was inspected."},
@@ -319,7 +320,7 @@ A rule matches a finding only when it names every layer the finding names (read 
 saved JSON first), or when all of them sit inside its `within` frame.
 
 ```sh
-node <skill-directory>/review.mjs <composition-id> <frame> canvas-review/02 --accept accepted.json
+beehaven canvas review <composition-id> <frame> canvas-review/02 --accept accepted.json
 ```
 
 Asset storage is a reference-aware pipeline: an SVG may have `svgRef` instead of inline markup.

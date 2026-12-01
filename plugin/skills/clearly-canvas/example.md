@@ -1,4 +1,20 @@
-#!/usr/bin/env node
+# Example: one page in three states
+
+A complete builder for one editable page as a desktop, a mobile and a dark artboard. It shows nested
+flow containers (auto layout), Hug/Fill sizing, a grid of cards and art-directed shapes inside an
+owning artwork frame. Copy its construction, not its fictional brand or aesthetic.
+
+It only writes JSON: a `{ compositionId, batch }` payload of canvas operations, with no remote calls.
+To run it, save the code below as a local `.mjs` file:
+
+```sh
+node example.mjs <composition-id> [output.json]   # default output: /tmp/fieldwork-build.json
+```
+
+Then submit it as one batch, as [authoring.md](authoring.md) describes:
+`beehaven call canvas-act @/tmp/fieldwork-build.json --brief`.
+
+```js
 /** Three editable page states. Writes JSON only; it never calls a workspace. */
 import { writeFileSync } from 'node:fs';
 
@@ -79,3 +95,4 @@ page('02-mobile', 1520, true);
 page('03-dark', 1990, false, true);
 writeFileSync(output, JSON.stringify({ compositionId, batch }, null, 2) + '\n');
 process.stdout.write(output + ': ' + batch.length + ' operations\n');
+```

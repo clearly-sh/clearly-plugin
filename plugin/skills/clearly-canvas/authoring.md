@@ -10,9 +10,10 @@ Use a local builder and pass JSON through `@file` or stdin. Do not interpolate c
 SVG or code into shell strings. Here is a minimal native-node pattern; replace its
 visual decisions with the brief's system:
 
-For desktop, mobile and dark examples, inspect [example.mjs](example.mjs).
+For desktop, mobile and dark examples, read [example.md](example.md).
 It demonstrates nested flow containers, Hug/Fill sizing and framed artwork; it writes a payload
-without making remote calls. Run `node <skill-directory>/example.mjs <composition-id>`.
+without making remote calls. To run it, save its code block as a local `.mjs` file and run
+`node <file> <composition-id>`.
 Use its construction approach, not its fictional brand or aesthetic, for other briefs.
 
 ```js
@@ -73,8 +74,9 @@ different rollback behavior. Use deterministic layer names and returned IDs to a
 duplicate content during retries.
 
 Also check ignored/rejected fields, warnings, mutation outcome and actual changed IDs. A matched
-node or `ok:true` receipt alone is not proof of an update. The bundled `assertReceipt` helper can
-reject partial drops; `requireChange:true` rejects an unexpected no-op. A deliberate replay may
+node or `ok:true` receipt alone is not proof of an update. Treat any `ignoredFields` or
+`rejectedFields` as a partial drop, and when you expected a change, treat an `outcome` that is not
+`changed` or `partial`, or an empty `canvasChanges`, as an unexpected no-op. A deliberate replay may
 be unchanged and should reuse its previous evidence instead of recreating nodes.
 Keep executed payloads and returned-ID manifests separate from regenerated plans.
 
@@ -166,7 +168,7 @@ deliverable requires them, with content order and hierarchy reconsidered for the
 
 The same rules the in-app assistant works to (canvas-catalog returns them as `technique`).
 
-- AUTO-LAYOUT: build every row, stack, card and grid AS an auto-layout frame from the start: frame.create (or canvas.create-node type "frame") { name, parentId, autoLayout: { direction: "h" | "v" | "grid", gap, padding, align, justify, hug } }, then create its children with parentId and NO x/y; they flow in creation order and the frame stays live. canvas.auto-layout { id, … } changes the settings; with only { id } it converts a hand-positioned frame, reading direction, gap and padding off the children so nothing moves, and review reports any stack left positioned by hand. hug:false keeps the frame size; justify "space-between" | "space-around" | "space-evenly" are the Auto gaps; align:"baseline" lines up text in a row. Grids take columns, rows, columnGap, rowGap, columnSizes / rowSizes ("fill", "2fr", "hug", px). wrap:true flows into new rows; give Fill cards a minW so they wrap where you mean. Child settings go on the child via canvas.update-nodes: layoutSizingH/V "fill" | "hug" | "fixed", minW / maxW / minH / maxH, gridColumn / gridRow / gridColumnSpan, layoutPositioning:"absolute".
+- AUTO-LAYOUT: build every row, stack, card and grid AS an auto-layout frame from the start: frame.create (or canvas.create-node type "frame") { name, parentId, autoLayout: { direction: "h" | "v" | "grid", gap, padding, align, justify, hug } }, then create its children with parentId and NO x/y; they flow in creation order, live. canvas.auto-layout { id, … } changes settings; { id } alone converts a hand-positioned frame in place (nothing moves), and review reports any stack left positioned by hand. hug:false keeps the frame size; justify "space-between" | "space-around" | "space-evenly" are the Auto gaps; align:"baseline" lines up text in a row. Grids take columns, rows, columnGap, rowGap, columnSizes / rowSizes ("fill", "2fr", "hug", px). wrap:true flows into new rows (give Fill cards a minW). A given w stays fixed; a given h or preset height is a minimum; layoutSizingH/V override. Child settings go on the child (at creation or canvas.update-nodes): layoutSizingH/V "fill" | "hug" | "fixed", minW / maxW / minH / maxH, gridColumn / gridRow / gridColumnSpan, layoutPositioning:"absolute".
 - VARIABLES: use the brand by name, not by value: in canvas.create-node and frame.create write fill: "brand/accent", stroke: "brand/line", radius: "brand/radius", autoLayout: { gap: "brand/spacing", padding: "brand/spacing" }, and on text textStyle: "brand/heading" (or "brand/body"), which sets family, weight, size, line height and letter spacing together from the brand's type role. Each binds, so the layer follows the canvas brand and a switch of brand; "var/<name>" reaches a workspace variable (text: "var/product/name", visible: "var/flags/promo"). A dark version of a frame is variableModes: { brand: "dark" } on it, not new colours. canvas.variable binds existing layers (op "bind", "apply-style", "set-mode"); op "list" shows every variable and style. A typed value detaches.
 - GRADIENTS: gradient { kind, angle, stops: [{ offset, color }] } replaces the solid fill. angle is the direction the colour travels: 0 = left to right, 90 = top to bottom, 45 = top-left to bottom-right (not CSS degrees). Use two or three stops from the brand palette, and keep text off a busy gradient or check its contrast in canvas.review.
 - SHADOWS AND BLUR: effects on any node. A soft card shadow is { type: "drop-shadow", x: 0, y: 4, blur: 16, spread: 0, color: "#0000001F" }; frosted glass is { type: "background-blur", blur: 16 }. Never fake a shadow with an extra rectangle.
@@ -176,7 +178,7 @@ The same rules the in-app assistant works to (canvas-catalog returns them as `te
 - MEASURE: answer spacing, overlap and alignment questions with canvas.measure { frame } or { ids } and quote its numbers, never from memory or a preview.
 - REFERENCES: canvas.link {id:<exact frame/item id>} returns a stable URL and Markdown for tickets, documents, comments and inbox refs. Use the returned link instead of a screenshot or a guessed canvas URL. It preserves the parent canvas permissions; rename/move retains the layer id.
 - PLACEHOLDERS: until real imagery exists, draw a native placeholder at the final size in a muted brand tone, never a flat accent block: a rect with the slot radius plus a simple motif (an ellipse sun, a vector.create mountain), grouped with canvas.group and named "<section> image placeholder", with any label in its own text node.
-- SECTIONS: one frame per page section, named exactly as its ticket says, inside the page artboard. Build a section in one canvas-act batch that ends with canvas.review of the artboard and carries ticket: { id: "<its key>", status: "done", resolution: "<what changed>" }. The ticket moves only when that review is clean or look; result.ticket says whether it did. This verifies structure, not intended placement: inspect the returned pixels before recording a visual placement claim. Use in-review while visual verification is pending. Then start the next section.
+- SECTIONS: one frame per page section, named exactly as its ticket says, inside the page artboard. Build a section in one canvas-act batch that ends with canvas.review of the artboard and carries ticket: { id: "<its key>", status: "done", resolution: "<what changed>" }. The ticket moves only when that review is clean or look; result.ticket says whether it did. This verifies structure, not intended placement: inspect the returned pixels before recording a visual placement claim. If your own visual check is still pending, hold the section at in-review and close it yourself once the check passes; it never waits for the person's approval. Then start the next section.
 
 Use `arrow.create {from,to,routing,label}` for connected diagrams, so arrows remain bound
 when nodes move. Draw custom vector details natively (shapes, vector.create pen paths); raw SVG only imports an existing file. Keep labels as
@@ -258,7 +260,7 @@ beehaven call canvas-act '{"compositionId":"<id>","action":"canvas.review","args
 beehaven call canvas-perceive '{"compositionId":"<id>","includePixels":true,"fitNodeIds":["<frame-id>"],"pixelScale":1}' > perceive.json
 ```
 
-Use the bundled `review.mjs` to decode the PNG and keep base64 out of the conversation.
+Use `beehaven canvas review` to save the PNG to disk and keep base64 out of the conversation.
 It does not edit the composition. Read `previewError`, audit findings, font fallbacks and
 `typography.omitted`; missing checks are not passes. Review each artboard individually.
 For a long page, also request `canvas-perceive` with a `region:{x,y,w,h}` detail crop.
