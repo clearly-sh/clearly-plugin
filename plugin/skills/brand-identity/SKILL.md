@@ -23,8 +23,8 @@ For a complete identity request, the deliverable is a system someone else can bu
 symbol, wordmark, palette, typography, applications and guidelines. Sections 6–8 describe that
 larger scope; they are optional for a narrow concept.
 
-Read **`design-craft`** first or alongside — grid, type scale, colour roles and the studio
-pass are assumed here.
+The grid, type scale, colour roles and review practices in **`design-craft`** also apply
+to this skill.
 
 ---
 
