@@ -48,6 +48,16 @@ gemini extensions install https://github.com/clearly-sh/clearly-plugin
 Then, in a Gemini session, run `/mcp auth clearly` to sign in. The extension adds the Clearly
 server and a short `GEMINI.md` on how to work in the workspace.
 
+## Skills only, in any agent
+
+```bash
+npx skills add clearly-sh/clearly-plugin
+```
+
+Installs the skills (from `plugin/skills`) into Cursor, Windsurf, Goose and the other agents the
+[skills CLI](https://skills.sh) supports. They work through the Clearly MCP server or the
+`beehaven` CLI, so connect one of those too.
+
 ## Any other MCP client
 
 The server is hosted. An OAuth-capable client needs only the endpoint:
