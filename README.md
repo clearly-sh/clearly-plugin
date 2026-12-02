@@ -39,6 +39,15 @@ skills. For a non-browser agent identity, use `beehaven agent login <name>` foll
 `beehaven mcp install --client codex`; the installer binds the credential to that active identity
 and does not print the raw token.
 
+## Install in Gemini CLI
+
+```bash
+gemini extensions install https://github.com/clearly-sh/clearly-plugin
+```
+
+Then, in a Gemini session, run `/mcp auth clearly` to sign in. The extension adds the Clearly
+server and a short `GEMINI.md` on how to work in the workspace.
+
 ## Any other MCP client
 
 The server is hosted. An OAuth-capable client needs only the endpoint:

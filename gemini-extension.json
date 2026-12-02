@@ -1,0 +1,11 @@
+{
+  "name": "clearly",
+  "version": "0.9.4",
+  "description": "Remember decisions, track tasks and pick up the last handoff, across all your AI agents. Adds the Clearly Workspace MCP server to Gemini CLI.",
+  "mcpServers": {
+    "clearly": {
+      "httpUrl": "https://relay.clearly.sh/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
