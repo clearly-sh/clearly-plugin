@@ -4,6 +4,14 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.9.6 — 2026-12-11
+
+- The directory icon lives at `.claude-plugin/icon.png`, where the Claude plugin directory reads it; `icon` in `plugin.json` names that path. The unused dark PNG is removed. No change to skills, the MCP connector or what the plugin does.
+
+## 0.9.5 — 2026-12-01
+
+- The Claude directory bundle: three hosted MCP guides (workspace, design, review) and the hosted Clearly MCP connector at `https://relay.clearly.sh/mcp`. The bundle ships Markdown, JSON, SVG and PNG only.
+
 ## 0.9.4 — 2026-12-01
 
 - The plugin ships no scripts. The canvas review helper and the workspace survey are `beehaven` CLI commands now: `beehaven canvas review` (one artboard, or `--many` from a JSON list, with `--accept`) and `beehaven workspace survey [--json]`. Both need CLI 0.8.44 or later; `beehaven update` installs it.

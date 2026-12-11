@@ -1,7 +1,7 @@
 {
   "name": "clearly",
   "description": "Clearly Workspace for Claude and Codex. Create editable designs, organize projects, and revise documents using the connected Clearly workspace. Includes hosted MCP guides for workspace, design, and review.",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "author": {
     "name": "Clearly",
     "url": "https://clearly.sh"
@@ -27,6 +27,6 @@
   "supportUrl": "https://www.clearly.sh/support",
   "privacyPolicyUrl": "https://www.clearly.sh/privacy",
   "termsOfServiceUrl": "https://www.clearly.sh/terms",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "displayName": "Clearly Workspace"
 }
