@@ -6,12 +6,6 @@ Give Claude access to a Clearly workspace where it can make editable designs, or
 - Create project boards and tickets, and find or update accessible documents, sheets, and presentations.
 - Reuse the workspace’s brand and components in new designs.
 
-Install it in Claude Code:
-
-```
-/plugin install clearly --marketplace clearly-sh/clearly-plugin
-```
-
 Connect your Clearly account through the included hosted MCP server. Choose the workspace Claude can access. Existing workspace permissions control which artifacts it can read or change.
 
-[Setup](https://www.clearly.sh/docs/claude) · [Support](https://www.clearly.sh/contact) · [Privacy](https://www.clearly.sh/privacy) · [Terms](https://www.clearly.sh/terms)
+Setup help, support, privacy and terms are linked from this plugin's directory listing.

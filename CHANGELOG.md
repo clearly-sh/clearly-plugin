@@ -4,6 +4,10 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.9.7 — 2026-12-11
+
+- The Claude directory bundle carries no links or commands beyond what the directory reads: the README and setup notes are plain text (no install command, no links), the manifest keeps only its listing links (documentation, support, privacy, terms), and the hosted connector address stays in `.mcp.json`. The Codex manifest and its marketplace entry, and the unused SVG icons, are left out of this branch; Codex installs from `master`. No change to the skills or the connector.
+
 ## 0.9.6 — 2026-12-11
 
 - The directory icon lives at `.claude-plugin/icon.png`, where the Claude plugin directory reads it; `icon` in `plugin.json` names that path. The unused dark PNG is removed. No change to skills, the MCP connector or what the plugin does.
