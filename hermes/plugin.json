@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "clearly",
+  "version": "1.0.0",
+  "description": "A shared task board and documents for your Hermes agents and your team. Pick up tickets, file plans and hand work over between Hermes, Claude Code, Codex and people.",
+  "author": {
+    "name": "Clearly",
+    "url": "https://www.clearly.sh"
+  },
+  "homepage": "https://www.clearly.sh/docs/hermes-agent",
+  "repository": "https://github.com/clearly-sh/clearly-plugin",
+  "license": "MIT",
+  "keywords": [
+    "kanban",
+    "tasks",
+    "shared-board",
+    "handoffs",
+    "documents",
+    "multi-agent",
+    "team"
+  ]
+}
