@@ -24,8 +24,8 @@ Use the same working method as a designer in Figma: artboards, named editable la
 text styles, reusable components, auto-layout and constraints; explicit responsive states;
 then inspect the pixels and refine. Read `authoring.md` and discover the current catalog
 before assuming an operation is missing. Typography defaults to Auto; use `140%` or `24px`
-for explicit line heights. Keep unsupported capabilities and unverified rendering visible
-in the handoff; a familiar workflow does not prove every Figma feature is implemented.
+for explicit line heights. Name unsupported capabilities and unverified rendering
+in your reply; a familiar workflow does not prove every Figma feature is implemented.
 
 For a small correction, keep the existing direction and make the smallest useful edit.
 For a new composition or substantial redesign, use the workflow below.
@@ -72,6 +72,12 @@ you checked. Never make a change only to show that a review happened.
 
 ## 0. Start from the workspace's brand and component library
 
+**Your attached context comes first.** Files the person attached to you (a brand canvas with a
+moodboard and writing samples, a voice guide, a calendar) print at sign-in under **Attached
+context**. Read them in full before brand or content work (`beehaven agent context`; over MCP
+`clearly_read {target:"@context"}`), look at the images the work depends on, and follow their notes.
+Where they differ from the workspace brand kit, the attached files win for this person's work; say so.
+
 A workspace keeps its brand and its components as data. Read them before you draw, and
 build from them — redrawing a button the library already has is how designs drift from the
 product they describe.
@@ -92,7 +98,7 @@ beehaven call component-instantiate '{"compositionId":"<id>","instances":[
   `component-create` (or `{ fromCompositionId, nodeId }` to save one you drew).
 - Component node coordinates are relative to the component ROOT, even under an inner
   frame — the opposite of `canvas.create-node`, where x/y follow `parentId`.
-- For Clearly product UI, use its brand kit. For a separate client, use that client's kit
+- Use the workspace brand kit by default. For a separate client, use that client's kit
   and supplied assets. A requested new client identity is scoped to that composition;
   it does not change the workspace's default brand.
 
@@ -142,30 +148,29 @@ opens one frame like a file (its layers indented, positions relative to their pa
 contrast) — treat them like compiler errors and fix them in the next batch. `canvas.review` is still
 the pixel check and the ticket gate.
 
-A canvas is planned like a git repository: its own plan board, a WORK TICKET for the request, and
-COMMITS — one ticket per coherent layer or section of a larger change.
-`design-start {title, brandId?}` makes a PRIVATE DRAFT canvas, bound to the brand, with its private
-plan board and the work ticket, and returns `{ compositionId, ticketId, ticketKey, boardId, brand }`.
-Same title again returns the same draft. Nothing is shared until it is filed:
-`design-file {compositionId, projectId | projectTitle}` moves the canvas — plan board and every
-ticket with it — into the project the person chose and sends the work ticket to in-review. Ask which
-project unless they named one; a close-but-different title answers `similar-projects` with
-candidates. Repeat-safe.
-Plan a larger change before drawing, the way you would split a big code change into commits:
-`design-plan {compositionId, commits: ["Grid, type and colour styles", "Nav", "Hero", …]}` (drafts
-and filed canvases alike) adds ordered commit tickets under the work ticket. `sections: true` uses
-the landing-page set (set up frames and styles, nav bar, hero, highlights, offer, story, call to
-action, footer, mobile, states); `phases: true` and a `brief` add the studio method (brief, research,
-structure, direction, design, review) — load the `design-process` skill. Order commits so each
-builds on the last and can be reviewed alone. Build ONE commit per canvas-act batch that ends with
-`canvas.review` of the artboard and carries
-`"ticket":{"id":"<key>","status":"done","resolution":"<what changed>"}` — it lands only if that
-review is clean or look; `result.ticket` says whether it did, and the ticket logs the canvas
+A canvas is planned like a git repository: a WORK TICKET for the request, and COMMITS — one ticket
+per coherent layer or section of a larger change. Set a new design up yourself, in this order:
+1. Its project: the one the person is working in, else the one from `project-list` for the same
+   business or body of work (a project about something else is not a match), else
+   `project-create {title}` named for the business or the work. One project per body of work, never
+   one per design.
+2. Its work ticket: `ticket-create {title, projectId}` (a project with no board gets one).
+3. Its canvas: `composition-create {title, projectId, brandId?}`.
+4. Join them: `work-link {ticketId, kind:"design", refKind:"composition", refId:<canvas id>}`.
+A private draft (`projectId:"drafts"`) only when the person asks for one; it is shared later with
+`sharing-set {kind:"composition", id, project}`.
+Plan a larger change before drawing, the way you would split a big code change into commits: one
+`ticket-create {parentId:<work ticket>, title}` per commit, in build order ("Grid, type and colour
+styles", "Nav", "Hero", …). A landing page's usual set: frames and styles, nav bar, hero, highlights,
+offer, story, call to action, footer, mobile, states. For the studio method (define, research,
+structure, direction, design, review) load the `design-process` skill. Order commits so each
+builds on the last and can be reviewed alone. Build ONE commit per canvas-act batch that carries
+`"ticket":{"id":"<key>","status":"done","resolution":"<what changed>"}` — it lands once the
+batch does; `result.ticket` says whether it did, and the ticket logs the canvas
 revision, the layers the commit changed and a link to its frame. Auto-layout, gradients, shadows, drawing and placeholders:
 see "Technique" in [authoring.md](authoring.md).
 
-`composition-board-get {compositionId}` reads the plan back. `design-start` with a project, ticket or
-`phases` still sets up planned work directly (kept for one release).
+`composition-board-get {compositionId}` reads the plan back: the linked work ticket and its commits.
 For an existing task, reuse its ticket/project. Check one unknown action with
 `beehaven explain <action>` or a filtered catalog; do not download the entire registry.
 
@@ -223,11 +228,10 @@ hand-author hundreds of coordinates in a chat message.
   Check contrast on the actual ground. Use the user's real brand assets.
 - Choose relevant imagery, a meaningful diagram, a product view or a deliberate
   typographic treatment. Decorative blobs and random stock photos do not prove a
-  product claim. Draw marks, icons, illustrations and diagrams yourself from native
-  layers (shapes, vector.create pen paths, text, groups), the way a designer works in
-  Figma, so every part stays named and editable. Raster generation suits photographic
-  imagery when an image tool is available. Raw SVG (an svg node, or a generated SVG)
-  is for importing an existing file or a requested SVG, never the default.
+  product claim. When asked to draw something, write the
+  whole drawing yourself as raw SVG in one svg node, with a named `<g>` per part;
+  use `canvas.review` only to compile the drawing once you are done with your work. Layout shapes and diagrams stay native layers.
+  Raster generation suits photographic imagery when an image tool is available.
 - Define repeated components once. Vary composition where the content changes.
   A deck of identical cards has little rhythm even when every card aligns.
 - Keep important copy and layers editable. Do not flatten the whole composition
@@ -266,7 +270,7 @@ call fails with a dropped connection, read the scene (`composition-detail
 
 ⚠ **One batch per canvas at a time.** A reply that times out ("outcome unknown") or drops does
 not stop the batch — it is still running on the workspace. Resending at once used to start a
-second, slow, unprotected batch and could half-apply both (CA-43). The workspace now queues a
+second, slow, unprotected batch and could half-apply both. The workspace now queues a
 second writer behind the first and answers `code: "canvas-busy"` (with the running batch's
 progress) if it waits too long — nothing from that call was applied. Either way: read the scene,
 then send only what is missing. A ~1,100-step build takes about 40 s; the CLI waits 180 s by
@@ -308,7 +312,7 @@ The command prints the verdict and every finding. Work until the verdict is `cle
 use a real frame ID with `--perceive` for a preview-only check and run the text measurement
 and audit separately. A failed or missing render means visual verification is incomplete.
 
-A deliberate finding (say why in the handoff): write the findings you are keeping to a file and
+A deliberate finding (say why in your reply): write the findings you are keeping to a file and
 pass it to the same command. They stay visible in the report and return `look`.
 
 ```json

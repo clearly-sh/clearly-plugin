@@ -16,9 +16,8 @@ description: >-
 > or several at once with `{"compositionId":"<id>","batch":[{"action":…,"args":{…}}, …]}`. With only the Clearly
 > connector: `clearly_canvas_add { ops:[{ op:"artboard", preset:"a4", grid:{…} }] }`, `clearly_canvas_update { ops:[{ op:"grid", id, … }, { op:"print", bleedMm:3, cropMarks:true }] }`,
 > `clearly_canvas_read { view:"preflight", id }` and `clearly_canvas_export { ids:[page], format:"pdf" }`.
-> Clearly runs no AI model for a connected agent (MCP2-57): no image generation, editing or upscaling here — place
-> photos the person supplies. The in-app agent's `print-production` house skill (apps/cloudflare/src/agent/media-skills.ts)
-> shares this text except for its AI image steps. Every format id, its trim, units and defaults: [formats.md](formats.md).
+> Clearly runs no AI image model for a connected agent: no image generation, editing or upscaling here — place
+> photos the person supplies. Every format id, its trim, units and defaults: [formats.md](formats.md).
 
 # print-production
 
@@ -49,7 +48,7 @@ The trim is the page edge. Anything that touches it (backgrounds, photos, colour
 A photo prints sharp with at least 300 source pixels per printed inch (150 for posters seen from 2 m or more); preflight reads stored source sizes. When a photo is small or soft, ask the person for a larger source image before export. Canvas colour is RGB and the printer converts to CMYK: very vivid blues, greens, violets and oranges print duller, so choose a slightly deeper colour or warn. Large black areas: ask for the printer's rich black (often C60 M40 Y40 K100); small text stays pure black. Ask for the printer's spec, spot colours and paper; they override these defaults.
 
 6 CHECK AND DELIVER
-- canvas.review the page and open its image; fix overflow, collisions and contrast.
+- Use canvas.review only to compile the page once you are done with your work; open its image and fix overflow, collisions and contrast.
 - canvas.preflight { id }: fix every warning on the ids it names (bleed-short, safe-area, hairline, reversed-small-text, tiny-text, low-res, vivid-rgb), then run it again until the verdict is "pass" or each remaining warning is a choice you state.
 - canvas.set-print { dpi, bleedMm, safeMm, cropMarks:true } when the printer asks for marks.
 - canvas.export { format:"pdf", ids:[page] }: a press PDF with trim and bleed boxes, crop marks and art at the DPI (the receipt states the DPI achieved). format:"svg" is vector with outlined text; "png" is trim plus bleed at the DPI.
@@ -67,7 +66,7 @@ A photo prints sharp with at least 300 source pixels per printed inch (150 for p
 - `canvas.add-artboard { preset:"trifold-letter" }` (or `fold:"roll"` on any size) returns `fold.panelsMm`, `fold.foldsMm` and
   a grid with one column band per panel. Never put type across a fold; keep 6 mm clear either side of it.
 - Design the cover panel first, then the inside spread as one composition across panels 2–4.
-- Heavier stock (over about 170 gsm) needs scoring before folding: say so in the handoff.
+- Heavier stock (over about 170 gsm) needs scoring before folding: say so in your reply.
 
 ## Booklets and imposition
 
@@ -84,9 +83,9 @@ A photo prints sharp with at least 300 source pixels per printed inch (150 for p
 - Weights: flyers 130–170 gsm, posters 150–200 gsm, postcards and covers 300–350 gsm, business cards 350–450 gsm.
 - Spot UV, foil, emboss and die-cuts need a separate vector layer per effect in pure 100% K or a named spot
   swatch: build it as its own named group and say the printer needs it as a separate plate.
-- White ink, varnish and spot colours cannot be represented in an RGB export; describe them in the handoff.
+- White ink, varnish and spot colours cannot be represented in an RGB export; describe them in your reply.
 
-## Printer handoff checklist
+## What to tell the printer
 
 1. Trim size, orientation, page count and fold.
 2. Bleed (3 mm unless the printer says otherwise) and whether crop marks are on.

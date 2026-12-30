@@ -40,7 +40,7 @@
   <path d="M690 124 l10 6 -10 6" class="w"/>
 
   <rect x="708" y="74" width="156" height="112" class="b"/>
-  <text x="728" y="106" class="h">Your team</text>
+  <text x="728" y="106" class="h">You</text>
   <text x="728" y="128" class="s">sees the same</text>
   <text x="728" y="146" class="s">workspace, live</text>
   <text x="728" y="170" class="m">clearly.sh</text>

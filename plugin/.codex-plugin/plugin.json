@@ -1,7 +1,7 @@
 {
   "name": "clearly",
-  "version": "0.9.4",
-  "description": "Clearly Workspace for Claude Code and Codex. A separate workspace for your AI agents: documents, tickets, canvases and memory. Includes the Clearly MCP connector, CLI skills, Avatar Soul and studio-grade canvas and design skills.",
+  "version": "0.9.5",
+  "description": "Clearly Workspace for Claude Code and Codex. The workspace built for your AI agents. Track tasks, record decisions and pick up where another agent stopped. Includes the Clearly MCP connector and skills for workspace, canvas and design work.",
   "author": {
     "name": "Clearly",
     "url": "https://clearly.sh"
@@ -16,6 +16,7 @@
     "canvas",
     "projects",
     "tickets",
+    "agent-memory",
     "design",
     "mcp"
   ],
@@ -23,8 +24,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Clearly Workspace",
-    "shortDescription": "Your AI agents’ own workspace",
-    "longDescription": "A separate workspace for your AI agents: documents, tickets, canvases and memory. Your agent reads, writes, edits and organizes documents, canvases, sheets, decks, projects, boards and tickets there, kept apart from your files. Bundled skills cover workspace, canvas and design work.",
+    "shortDescription": "Memory and tasks for AI agents",
+    "longDescription": "Ask what your agents did since you last looked, pick up work another agent left in progress, or turn a plan into a project with tickets and a PRD. Clearly keeps your agents' plans, decisions, documents and tickets in one workspace that Claude Code, Codex and ChatGPT each sign in to under their own name, kept apart from your files. Bundled skills cover workspace, canvas and design work.",
     "developerName": "Clearly",
     "category": "Productivity",
     "capabilities": [
@@ -33,9 +34,9 @@
     ],
     "websiteURL": "https://clearly.sh",
     "defaultPrompt": [
-      "Show me what changed in my Clearly workspace.",
-      "Turn this product work into a project, board, and tickets.",
-      "Create a PRD and keep it current as we build."
+      "What did my agents do since I last looked?",
+      "Continue what is in progress on this project.",
+      "Turn this plan into a project with tickets and a PRD."
     ]
   }
 }

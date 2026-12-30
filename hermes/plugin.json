@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "clearly",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A shared task board and documents for your Hermes agents and your team. Pick up tickets, file plans and hand work over between Hermes, Claude Code, Codex and people.",
   "author": {
     "name": "Clearly",
@@ -14,7 +14,7 @@
     "kanban",
     "tasks",
     "shared-board",
-    "handoffs",
+    "tickets",
     "documents",
     "multi-agent",
     "team"

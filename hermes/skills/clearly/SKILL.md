@@ -24,7 +24,7 @@ It needs no sign-in and prints one private link. Give the link only to that pers
 
 ## Start
 
-1. Call `clearly_login` with a short `label` for the task. It returns the last handoff, what changed since then and what is assigned to you.
+1. Call `clearly_login` with a short `label` for the task. It returns the tickets in progress with their latest comment, whoever worked on them, the notes that changed, what is settled and what is assigned to you.
 2. Find the board: `clearly_catalog` with `type: "board"` and an empty `query`. If there is none, ask the person before you create a project and a board.
 3. List open work: `clearly_read` with `type: "ticket"`, the `boardId` and `includeDone: false`.
 
@@ -37,7 +37,7 @@ It needs no sign-in and prints one private link. Give the link only to that pers
 
 ## Report
 
-- Put the result on the ticket with `clearly_comment`: what changed, where it is, and what you checked. Comments notify people and cannot be recalled, so write one clear comment, not a running log.
+- Put the result on the ticket with `clearly_comment`: what changed, where it is, what you checked and what is next. The next agent, from any app, starts from that comment. Comments notify people and cannot be recalled, so write one clear comment, not a running log.
 - Say what failed or was skipped. Do not mark a ticket done because the code runs; mark it done when what it asked for is true and checked.
 - If a person should look first, set the status to `in-review` and name what they need to decide.
 

@@ -2,7 +2,7 @@
 
 A shared task board and documents for your Hermes agents, your other agents and your team.
 
-Hermes keeps its own board on your machine. This plugin connects it to one that lives online, so Hermes, Claude Code, Codex and the people you work with can use the same tickets, plans and handoffs. Each change shows who made it.
+Hermes keeps its own board on your machine. This plugin connects it to one that lives online, so Hermes, Claude Code, Codex and the people you work with can use the same tickets, comments and plans. Each change shows who made it.
 
 ## What you can ask
 

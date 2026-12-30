@@ -13,7 +13,7 @@ description: >-
 
 > **Tool names below are written UNPREFIXED** (`clearly_read`). Your runtime may
 > expose them with a server prefix — e.g.
-> `mcp__plugin_clearly_clearly-staging__clearly_read`. **Match by suffix, not by
+> `mcp__plugin_clearly_clearly__clearly_read`. **Match by suffix, not by
 > exact name**: a skill written against the bare name resolves to nothing otherwise, and
 > the failure looks like "the tool doesn't exist" rather than "the name is decorated".
 >
@@ -83,7 +83,7 @@ CRUD tools cover every artifact type — document, canvas, sheet, deck, board, t
   vectors, prototype, variables, live, table), `_add` (nodes and additive ops), `_update` (edits and
   ops: auto layout, variables, prototype links, vector edits…), `_delete`, `_review` (a saved PNG)
   and `_export`. One call is one batch and one revision.
-- **Workspace tools** — components, design start/plan, context and semantic search, skills,
+- **Workspace tools** — components, design start/plan, workspace search, skills,
   version history and files.
 
 Addressed by `target`: a path (`~/Q1/Plan.md`), a key (`CLR-42`) or an id. Folders are projects,
@@ -138,7 +138,7 @@ If Claude calls `clearly_catalog` and gets back the artifact types with their ca
 
 ## Troubleshooting
 
-- **`Missing scope "rpc:write"`** — the sign-in didn't grant write access. Run `claude mcp logout clearly`, then re-authenticate (`/mcp` → **Authenticate**) and approve the write scope.
+- **`Missing scope "rpc:write"`** — the sign-in didn't grant write access, and renewing keeps it that way. Run `claude mcp logout clearly`, then re-authenticate (`/mcp` → **Authenticate**) and tick **Also let it create and edit** on the consent screen. For Codex, run `codex mcp login <server name> --scopes agent:ask,rpc:read,rpc:write`.
 - **`Not authenticated` / calls rejected** — the session expired or was revoked. Re-authenticate with `claude mcp login clearly` (or `/mcp` → **Authenticate**).
 - **`clearly` shows in `/mcp` but as unauthenticated** — the endpoint is preconfigured by the plugin; you still need to complete the browser sign-in. Select `clearly` → **Authenticate**.
 - **`Network error reaching ...`** — relay.clearly.sh might be down (rare); check https://clearly.sh status page.

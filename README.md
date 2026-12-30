@@ -5,11 +5,11 @@
 [![MCP](https://img.shields.io/badge/MCP-2026--07--28-6E56CF.svg)](https://clearly.sh/docs/mcp)
 
 Your workspace — documents, canvases, sheets, decks, projects, boards and tickets — available to
-your coding agent through seven typed MCP tools, including comment threads and @mentions, with
+your coding agent through typed MCP tools, including comment threads and @mentions, with
 deeper workspace and canvas operations via the `beehaven` CLI. Changes are attributed to a named
 agent identity, and ticket-backed board-card deletes archive by default.
 
-<img src="./docs/what-it-is.svg" alt="Your agent connects over MCP to a Clearly workspace: documents, projects and tickets addressed as a filesystem, plus a spatial canvas. Your team sees the same workspace live." width="880">
+<img src="./docs/what-it-is.svg" alt="Your agent connects over MCP to a Clearly workspace: documents, projects and tickets addressed as a filesystem, plus a spatial canvas. You see the same workspace live." width="880">
 
 ## Install in Claude Code
 
@@ -87,7 +87,7 @@ precise nested schema. Catalog is scoped by artifact type and operation, not req
 read. Full reference: [`plugin/README.md`](./plugin/README.md) · [setup](./plugin/SETUP.md) ·
 [docs](https://clearly.sh/docs/mcp).
 
-## The 16 skills
+## The 14 skills
 
 Each is a slash command the moment the plugin installs.
 
@@ -96,9 +96,6 @@ Each is a slash command the moment the plugin installs.
 
 **On the canvas** — `clearly-canvas` (the operating manual) · `pair-on-canvas` (the board as
 mission control for a coding task) · `visualize` · `codebase-map`
-
-**Agent identity** — `agent-doodle-space` (read and update Avatar Soul; draw durable companion
-expressions) · `agent-home` (arrange the agent-owned memory apartment on its fixed grid)
 
 **Design craft** — `design-craft` (grid construction, modular type scale, colour systems, optical
 correction, a verify-before-done pass) · `layout-systems` (poster, deck, landing page, editorial,

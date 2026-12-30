@@ -43,7 +43,7 @@ nothing, go to the next section.
 | What you see | What it means |
 |---|---|
 | `Authorization required` | Not signed in, or the session expired. Re-run `/mcp` → **Authenticate**. |
-| `Missing scope "rpc:write"` | You granted read only. `claude mcp logout clearly`, authenticate again, approve write. |
+| `Missing scope "rpc:write"` | The connection was approved read-only, and renewing keeps it that way. `claude mcp logout clearly`, authenticate again, and tick **Also let it create and edit** on the consent screen. |
 | `This credential is not bound to an agent` | A token minted before agent binding existed. Reconnect; OAuth will ask which agent. |
 | Listed but **not** Authenticated | The plugin wires the endpoint; the browser sign-in is still yours to complete. |
 | No `clearly_*` tool exists at all | The server is not authorised in this session. `/mcp`, or `claude mcp`. |
@@ -87,8 +87,8 @@ write, edit and delete each accept a same-operation `batch`.
 Read and delete directly. Before a type-specific write or edit, call
 `clearly_catalog { type, operation }` for that one lazy machine-readable schema.
 
-The same connection has dedicated tools for canvas design and export (`clearly_design_start`,
-`clearly_canvas_add`, `clearly_canvas_review`, `clearly_canvas_export` and their siblings),
+The same connection has dedicated tools for canvas design and export (`clearly_canvas_add`,
+`clearly_canvas_review`, `clearly_canvas_export` and their siblings),
 components, search and skills, version history and files; the
 [MCP reference](https://www.clearly.sh/docs/mcp) describes each one.
 

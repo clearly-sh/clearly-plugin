@@ -55,14 +55,11 @@ regular expression. Nothing shells out, so nothing eats them as syntax first.
 `archivedHidden` saying how many — mention that rather than reporting a clean miss. Search the
 archive by naming it: `clearly_grep { pattern: …, path: "~/.archive" }`.
 
-**Structural questions — a date range, a null body, counts — have no keyword to search for**, so
-they go to SQL over the workspace's own tables. That is a CLI job, not an MCP tool:
+**Counts and "everything of one kind" have no keyword to search for**, so ask the list, not the search:
 
 ```
-beehaven call bash '{"command":"sql SELECT title, updated_at FROM notes WHERE project_id IS NULL LIMIT 20"}'
+beehaven call document-list '{"projectId":"<id>","countOnly":true}'
 ```
-
-Read-only, one statement, credential columns redacted.
 
 ## ⚠⚠ Read before you write, and check what changed
 

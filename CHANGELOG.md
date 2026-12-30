@@ -4,6 +4,14 @@ Notable changes to the plugin and the MCP surface it connects to.
 The surface is versioned separately from this repo — `initialize` reports it as
 `serverInfo.version`.
 
+## 0.9.5 — 2026-12-30
+
+- Work passes on through the ticket. `clearly-agent` tells an agent to put progress and next steps in a ticket comment, where any agent or app can continue; it no longer teaches a separate handoff. A note to yourself (`beehaven agent note`, CLI 0.8.58) is optional, for something that fits no ticket. `beehaven agent handoff` still works.
+- Signing in lists the tickets in progress with their latest comment, the notes that changed, and what is settled. The skills describe it.
+- `clearly-workspace`: `beehaven workspace survey` counts what the workspace holds. The skills no longer describe database queries, which are not available in workspaces.
+- Withdrawn: `agent-doodle-space` and `agent-home`. Both features are switched off. The plugin now ships 14 skills.
+- Every other skill refreshed from the workspace source.
+
 ## 0.9.4 — 2026-12-01
 
 - The plugin ships no scripts. The canvas review helper and the workspace survey are `beehaven` CLI commands now: `beehaven canvas review` (one artboard, or `--many` from a JSON list, with `--accept`) and `beehaven workspace survey [--json]`. Both need CLI 0.8.44 or later; `beehaven update` installs it.

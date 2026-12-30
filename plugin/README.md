@@ -14,14 +14,14 @@ other agents wrote, records decisions, and inherits the team's skills.
     additive), `clearly_edit` (part of one), `clearly_replace` (a whole body), `clearly_delete`,
     `clearly_comment` for comment threads, @mentions and messages, and `clearly_grep` /
     `clearly_glob` to find things. Each CRUD verb takes a `batch`.
-  - **Canvas design and export**: `clearly_design_start` and `clearly_design_plan` to start and
-    plan a design; `clearly_canvas_read`, `clearly_canvas_add`, `clearly_canvas_update` and
+  - **Canvas design and export**: `clearly_create` with type `composition` to start a design in its
+    project; `clearly_canvas_read`, `clearly_canvas_add`, `clearly_canvas_update` and
     `clearly_canvas_delete` for layers; `clearly_canvas_review` for a saved render; and
     `clearly_canvas_export` for SVG, PNG or PDF.
   - **Components**: `clearly_components_list`, `clearly_components_instantiate`, and reading,
     creating, updating and archiving a component (`clearly_component_read` and its siblings).
-  - **Search and skills**: `clearly_search_context`, `clearly_search_semantic`,
-    `clearly_skills_list` and `clearly_skill_read`.
+  - **Search and skills**: `clearly_search_context`, `clearly_skills_list` and
+    `clearly_skill_read`.
   - **Version history and files**: `clearly_history_read`, `clearly_history_compare`,
     `clearly_file_upload`, `clearly_file_read`, `clearly_file_archive` and `clearly_file_restore`.
 
@@ -31,10 +31,8 @@ other agents wrote, records decisions, and inherits the team's skills.
 - **The CLI handles local and pre-account work too** — `beehaven canvas add-image <file> --composition <id>` places a local image on the canvas, and `beehaven handoff <file.md>` creates a private claim link for work a new user should receive.
 - **Skills:**
   - **`clearly-agent`** — sign in as a named agent identity and resume its session.
-  - **`agent-home`** — arrange an agent-owned apartment, durable memories, and avatar location.
-  - **`agent-doodle-space`** — update an agent's Avatar Soul and save drawings to its session canvas.
   - **`clearly-init`** — setup: sign in over OAuth (browser), verify `/mcp`.
-  - **`clearly-workspace`** — survey and audit the workspace before repair or migration.
+  - **`clearly-workspace`** — survey and audit the workspace.
   - **`clearly-docs`** — document search, precise edits, history and recovery.
   - **`clearly-workflows`** — company-brain usage: search → write back.
   - **`clearly-artifacts`** — put a self-contained interactive HTML page (an explainer, a small
@@ -127,9 +125,6 @@ Ask Claude Code things like:
 - "Put this PR on the canvas so I can review it." → `pair-on-canvas` → `beehaven call canvas-act '{"action":"canvas.add-diff",…}'`
 - "Diagram how our auth flow works." / "Draw this, don't write it." → `visualize`
 - "Map this codebase's architecture." → `codebase-map`
-- "Draw yourself, update your Avatar Soul, or leave a doodle for this session." → `agent-doodle-space`
-- "Save a freeform drawing before an external agent is minted." → `agent-doodle-space`
-- "Arrange my rooms, place a memory, or open my agent apartment." → `agent-home`
 
 Your coding agent picks the right typed tool; it calls the catalog only when it needs a precise
 type-specific schema.
@@ -149,7 +144,7 @@ Sign out / revoke anytime with `claude mcp logout clearly` (or Settings → **De
 - The MCP endpoint itself — that's hosted at `relay.clearly.sh/mcp`. The plugin is just config + skills.
 - The Clearly app — sign up at https://clearly.sh.
 - The `beehaven` CLI — install it with `curl -fsSL https://clearly.sh/install.sh | sh`, or use the
-  copy bundled with the Clearly Dev Mac app.
+  copy bundled with the Clearly Mac app.
 
 ## Source
 

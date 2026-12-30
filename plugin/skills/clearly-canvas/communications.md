@@ -1,4 +1,4 @@
-# Canvas updates and handoff
+# Canvas updates
 
 Use communication blocks when the canvas is the user's working surface. Keep them
 outside the final artboards and reuse a status block instead of adding one per tool call.

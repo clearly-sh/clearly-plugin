@@ -1,7 +1,7 @@
 ---
 name: clearly-workflows
 description: >-
-  Best with the beehaven CLI (semantic search and write-back); with only the Clearly connector, search with clearly_search_semantic or clearly_grep and record decisions with clearly_create.
+  Best with the beehaven CLI (workspace search and write-back); with only the Clearly connector, search with clearly_search_context or clearly_grep and record decisions with clearly_create.
   Use the Clearly workspace as a COMPANY BRAIN — search the org's accumulated
   context (decisions, facts, prompts, docs), write conclusions back so the next
   agent inherits them instead of re-deriving them, and inherit the team's
@@ -15,7 +15,7 @@ description: >-
 
 > **Tool names below are written UNPREFIXED** (`clearly_read`). Your runtime may
 > expose them with a server prefix — e.g.
-> `mcp__plugin_clearly_clearly-staging__clearly_read`. **Match by suffix, not by
+> `mcp__plugin_clearly_clearly__clearly_read`. **Match by suffix, not by
 > exact name**: a skill written against the bare name resolves to nothing otherwise, and
 > the failure looks like "the tool doesn't exist" rather than "the name is decorated".
 >

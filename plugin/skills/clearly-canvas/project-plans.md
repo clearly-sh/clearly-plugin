@@ -15,7 +15,8 @@ anywhere and the card updates; open the card and you are in the real editor.
 ```sh
 beehaven call project-list '{"limit":50}'                 # reuse the project that owns the work
 beehaven call project-create '{"title":"Launch — Q4","description":"…"}'
-beehaven call board-list '{"projectId":"<project>"}'      # a project usually has a default board
+beehaven call board-list '{"projectId":"<project>"}'      # reuse a board the work fits
+beehaven call board-create '{"title":"Launch work","projectId":"<project>"}'   # or make one; a project starts with none, and a board needs no project
 ```
 
 File everything you create into that project (`projectId`). Unfiled agent work is
@@ -28,7 +29,7 @@ private to you; filing is how the team sees it.
 | Document (PRD, brief) | `document-create {title, markdown, projectId}` | `markdown` or `html`, **never** `content` (dropped silently → an empty, unsearchable doc). `ticketId` + `artifactKind:"prd"` files it on a ticket. |
 | Sheet (checklist, budget) | `sheet-create {title, columns:[…], rows:[[…]], projectId}` | `rows` are arrays of cells; `columns` is the header row. |
 | Slides (review deck) | `deck-create {title, projectId, slides:[{title, bullets:[…]}]}` | Build the whole deck in one call; `layout:"title"` for an opener. |
-| Board | `board-create {projectId, title, columns?}` | Needs `projectId` (or `personal:true`). Cards on a board **are tickets**. |
+| Board | `board-create {title, projectId?, columns?}` | Needs no project: without one it is private to you unless `personal:false`. A design's work goes on a board in the design's project. Cards on a board **are tickets**. |
 | Ticket | `ticket-create {projectId, boardId, title, body, issueType, status}` | `issueType`, not `type`; `body`, not `description` — both fail silently. |
 | Site (one page) | `compose-upload-init` → `file-teleport-inline` (`composition:true`, key `compositions/<id>/build/index.html`) → `compose-upload-finalize` | All three steps, or the site is empty. For a page that only lives on this canvas, `canvas.add-artifact {html}` is simpler. |
 

@@ -1,8 +1,5 @@
 # The design shelf
 
-<!-- Generated from apps/cloudflare/src/agent/design-references.ts (the design-references and brand-references house skills).
-     Edit the list there, then run: WRITE_DESIGN_REFERENCES=1 npx vitest run src/__tests__/verify-design-references.test.ts -->
-
 Books a studio designer works from, each reduced to one rule you can act on. The in-app
 assistant gets the same list as the `design-references` and `brand-references` workspace skills.
 

@@ -7,14 +7,15 @@ description: >-
 > **Canvas work goes through the CLI.** Every verb below is a `canvas-act` action:
 > `beehaven call canvas-act '{"compositionId":"<id>","action":"frame.create","args":{"name":"Launch · IG 4:5","preset":"social-portrait"}}'`,
 > or several at once with `{"compositionId":"<id>","batch":[{"action":…,"args":{…}}, …]}`. `brand-tokens`
-> and `canvas-perceive` are `beehaven call <name> '{…}'` too. Clearly runs no AI model for a connected
-> agent (MCP2-57): no image generation, editing or upscaling here — place photos the person supplies.
-> The in-app agent's `social-posts` house skill (apps/cloudflare/src/agent/media-skills.ts) shares this text
-> except for its AI image steps.
+> and `canvas-perceive` are `beehaven call <name> '{…}'` too. Clearly runs no AI image model for a connected
+> agent: no image generation, editing or upscaling here — place photos the person supplies.
 
 # social-posts
 
 Social posts on the Clearly canvas: Instagram feed posts and carousels, stories and reels covers, thumbnails and banners, and one design adapted to every format.
+
+BRAND FIRST
+Read the files attached to you before writing a caption or choosing a colour: the person's moodboard, writing samples, palette and calendar arrive under Attached context, each with a note on how to use it (read one in full with agent-attached-context when it was cut). Captions follow its voice samples and rules; images follow its moodboard; dates follow an attached calendar. Where it differs from the workspace brand kit, it wins for this person's posts.
 
 SIZES (frame.create { name, preset })
 - Feed: "social-portrait" 1080×1350 (4:5, the most screen space; the default for a feed post), "social-post" 1080×1080, "social-grid" 1080×1440 (3:4).
@@ -41,6 +42,6 @@ ONE DESIGN, EVERY FORMAT
 Design the master first (usually 4:5). For each other format, create its artboard from the preset and REBUILD the layout: same hierarchy and content, re-flowed for the new shape. Do not just scale. Move a photo's focus with cropX/cropY so the subject stays in frame, re-wrap the headline to the new width, and keep sizes relative to the short side. canvas.duplicate { ids, dx, name, toW } only for the same aspect at another size (for example 1080 → 2160).
 
 CHECK AND DELIVER
-- canvas.review each artboard until clean or look; open its image and check the safe zones and legibility.
+- Use canvas.review only to compile each artboard once you are done with your work; open its image, check the safe zones and legibility, and fix what is wrong.
 - Export: canvas.export { format:"png", ids:[artboard] } gives a 1080-px file link per artboard (scale:2 for a sharper upload).
 - Offer a caption (the first line is the hook), alt text describing the image, and hashtags only if asked.

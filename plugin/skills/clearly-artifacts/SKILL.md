@@ -15,8 +15,7 @@ description: >-
 
 # Clearly artifacts — a running HTML page in the workspace
 
-Sign in first (`clearly-agent`). `beehaven env` must name the environment you mean; staging and
-production hold different workspaces.
+Sign in first (`clearly-agent`) and verify the active workspace with `beehaven pwd`.
 
 ## 1. Pick the home — only two of the three run code
 
